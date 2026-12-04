@@ -22,6 +22,7 @@ import { GrowthAuditModal, LeadCaptureModal } from './components/Modals';
 import { ServicesDirectoryPage } from './pages/ServicesDirectoryPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ClientsPage } from './pages/ClientsPage';
+import { AboutPage } from './pages/AboutPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { ContactPage } from './pages/ContactPage';
 import {
@@ -30,6 +31,7 @@ import {
   IndustryId,
 } from './utils/growthEngine';
 import { AppRoute, parseRoute } from './utils/router';
+import { applyRouteSeo } from './utils/seo';
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
@@ -44,6 +46,10 @@ export default function App() {
   const [showFloatingCta, setShowFloatingCta] = useState(false);
 
   const { scrollYProgress, scrollY } = useScroll();
+
+  useEffect(() => {
+    applyRouteSeo(route);
+  }, [route]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -172,6 +178,13 @@ export default function App() {
         {route.page === 'clients' && (
           <ClientsPage
             highlightSlug={route.highlightSlug}
+            onNavigate={handleNavigate}
+            onOpenLeadModal={handleOpenLeadModal}
+          />
+        )}
+
+        {route.page === 'about' && (
+          <AboutPage
             onNavigate={handleNavigate}
             onOpenLeadModal={handleOpenLeadModal}
           />

@@ -362,7 +362,18 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Zone 2: Single-line Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-600">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-[13px] lg:text-sm font-medium text-slate-600">
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className={`transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+              currentRoute.page === 'home'
+                ? 'border-[#0066FF] text-[#090F2E] font-semibold'
+                : 'border-transparent text-slate-700 hover:text-[#090F2E]'
+            }`}
+          >
+            Home
+          </a>
           {dropdownTriggers.map((trigger) => {
             const isOpen = activeMenu === trigger.id;
             return (
@@ -403,6 +414,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             );
           })}
+          <a
+            href="/about"
+            onClick={(e) => handleLinkClick(e, '/about')}
+            className={`transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+              currentRoute.page === 'about'
+                ? 'border-[#0066FF] text-[#090F2E] font-semibold'
+                : 'border-transparent text-slate-700 hover:text-[#090F2E]'
+            }`}
+          >
+            About Us
+          </a>
           <a
             href="/solutions"
             onClick={(e) => handleLinkClick(e, '/solutions')}
@@ -742,6 +764,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 Our Clients · 500+ Websites Delivered
+              </a>
+              <a
+                href="/about"
+                onClick={(e) => handleLinkClick(e, '/about')}
+                className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                About Us · Since 2022
               </a>
               <a
                 href="/solutions"

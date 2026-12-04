@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Globe } from 'lucide-react';
+import { ArrowRight, Globe, MapPin } from 'lucide-react';
 import { GlossyRocketEngineIcon } from './Brand3DIcons';
 
 interface FooterProps {
@@ -157,7 +157,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
             <p className="text-xs text-slate-500 leading-relaxed">
               Websites, mobile apps, AI automation, SEO, and EduVerb—powered by Aiplicity.
             </p>
-            <div>
+            <div className="flex flex-col gap-1.5">
+              <a
+                href="/about"
+                onClick={(e) => go(e, '/about')}
+                className="text-xs font-bold text-[#090F2E] hover:text-[#0066FF] transition-colors"
+              >
+                About Us · Since 2022 →
+              </a>
               <a
                 href="/clients"
                 onClick={(e) => go(e, '/clients')}
@@ -166,7 +173,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                 Our Clients · 500+ Websites Delivered →
               </a>
             </div>
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <div className="flex items-start gap-2 rounded-xl bg-white border border-[#DCE5F8] px-3 py-2.5 text-xs font-medium text-[#090F2E] shadow-xs">
+              <MapPin className="w-3.5 h-3.5 text-[#0066FF] shrink-0 mt-0.5" />
+              <span>Lane No. 2, Karve Nagar, Pune, Maharashtra</span>
+            </div>
+            <div className="pt-1 flex flex-wrap items-center gap-2.5">
               <label htmlFor="footer-lang" className="sr-only">
                 Select language
               </label>

@@ -1,0 +1,248 @@
+import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
+import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
+import { AppRoute } from './router';
+
+export interface RouteSeoMetadata {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  keywords?: string[];
+  structuredData: Record<string, unknown>[];
+}
+
+const SITE_ORIGIN = 'https://aiplicity-web.vercel.app';
+
+const BASE_ORG_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Aiplicity',
+  url: SITE_ORIGIN,
+  foundingDate: '2022',
+  email: 'enquire@aiplicity.io',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Lane No. 2, Karve Nagar',
+    addressLocality: 'Pune',
+    addressRegion: 'Maharashtra',
+    addressCountry: 'IN',
+  },
+};
+
+export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
+  switch (route.page) {
+    case 'services': {
+      return {
+        title: 'Services Directory — Web Development, AI Automation, SEO & SaaS | Aiplicity',
+        description:
+          'Explore all 10 Aiplicity service divisions across custom website development, mobile apps, WhatsApp & AI automation, technical SEO, social growth, and SaaS engineering.',
+        canonicalPath: '/services',
+        keywords: [
+          'website development agency pune',
+          'ai automation agency india',
+          'whatsapp business api services',
+          'technical seo services india',
+          'custom saas development company',
+        ],
+        structuredData: [
+          BASE_ORG_SCHEMA,
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Aiplicity Full-Stack Service Divisions',
+            description:
+              'Complete engineering, AI automation, digital marketing, and consultation divisions delivered by Aiplicity since 2022.',
+            url: `${SITE_ORIGIN}/services`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            itemListElement: SERVICE_DIVISIONS.map((div, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: div.title,
+              url: `${SITE_ORIGIN}/services/${div.slug}`,
+            })),
+          },
+        ],
+      };
+    }
+
+    case 'service-detail': {
+      const division = SERVICE_DIVISIONS.find((d) => d.slug === route.slug);
+      const seoProfile = SERVICE_SEO_PROFILES[route.slug];
+      if (division && seoProfile) {
+        return {
+          title: seoProfile.metaTitle,
+          description: seoProfile.metaDescription,
+          canonicalPath: `/services/${division.slug}`,
+          keywords: [seoProfile.primaryKeyword, ...seoProfile.secondaryKeywords],
+          structuredData: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Service',
+              name: division.title,
+              serviceType: seoProfile.primaryKeyword,
+              description: seoProfile.metaDescription,
+              url: `${SITE_ORIGIN}/services/${division.slug}`,
+              areaServed: ['India', 'Pune', 'Dubai', 'London'],
+              provider: BASE_ORG_SCHEMA,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_ORIGIN}/services` },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: division.title,
+                  item: `${SITE_ORIGIN}/services/${division.slug}`,
+                },
+              ],
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: seoProfile.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        };
+      }
+      return resolveRouteSeo({ page: 'services' });
+    }
+
+    case 'products':
+    case 'product-detail': {
+      const prod =
+        route.page === 'product-detail'
+          ? DIGITAL_PRODUCTS.find((p) => p.slug === route.slug)
+          : undefined;
+      return {
+        title: prod
+          ? `${prod.name} (${prod.badgeLabel}) — White-Label SaaS Suite | Aiplicity`
+          : 'Digital Products — Educational CRM, Scrnr, SEO Automation, Travel & EduVerb | Aiplicity',
+        description: prod
+          ? prod.description
+          : 'Deploy ready-to-launch Aiplicity SaaS products: Educational CRM, Scrnr assessments, SEO Automation, Travel Super Website, and EduVerb coding for kids.',
+        canonicalPath: prod ? `/products/${prod.slug}` : '/products',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+    }
+
+    case 'clients': {
+      const client = route.highlightSlug
+        ? CLIENT_PORTFOLIO.find((c) => c.slug === route.highlightSlug)
+        : undefined;
+      return {
+        title: client
+          ? `${client.name} Case Preview — 500+ Delivered Websites | Aiplicity`
+          : 'Our Clients & 500+ Delivered Websites Showcase | Aiplicity',
+        description: client
+          ? client.description
+          : 'Inspect live previews from over 500 websites, SaaS platforms, and AI automation stacks shipped by Aiplicity.',
+        canonicalPath: client ? `/clients/${client.slug}` : '/clients',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+    }
+
+    case 'about':
+      return {
+        title: 'About Aiplicity — Engineering Autonomous AI & Software Since 2022',
+        description:
+          'Founded in 2022 at Lane No. 2, Karve Nagar, Pune — Aiplicity builds custom websites, mobile apps, WhatsApp automation, and SaaS suites across India, Dubai & London.',
+        canonicalPath: '/about',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+
+    case 'solutions':
+      return {
+        title: 'Industry Solutions & Digital Transformation Consultation | Aiplicity',
+        description:
+          'Tailored software, AI automation, and digital growth blueprints across SaaS, E-Commerce, EdTech, Healthcare, Real Estate, and FinTech.',
+        canonicalPath: '/solutions',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+
+    case 'pricing':
+      return {
+        title: 'Project Pricing & Dedicated Engineering Retainers | Aiplicity',
+        description:
+          'Transparent monthly retainers and fixed-scope build packages with 100% source code ownership and 48–72h onboarding.',
+        canonicalPath: '/pricing',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+
+    case 'contact':
+      return {
+        title: 'Book Discovery Consultation & Project Quote | Aiplicity',
+        description:
+          'Speak with our Pune engineering & growth team at Lane No. 2, Karve Nagar, Pune for custom websites, mobile apps, SEO, and AI workflows.',
+        canonicalPath: '/contact',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+
+    default:
+      return {
+        title: 'Aiplicity — Software Development, AI Automation & Digital Marketing Agency',
+        description:
+          "Aiplicity's in-house developers and marketers build custom websites, mobile apps, WhatsApp automation, SEO systems, CRM, and EduVerb products.",
+        canonicalPath: '/',
+        structuredData: [BASE_ORG_SCHEMA],
+      };
+  }
+}
+
+export function applyRouteSeo(route: AppRoute): void {
+  if (typeof document === 'undefined') return;
+  const meta = resolveRouteSeo(route);
+
+  document.title = meta.title;
+
+  const setMetaContent = (selector: string, attrName: 'name' | 'property', key: string, content: string) => {
+    let el = document.querySelector<HTMLMetaElement>(selector);
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attrName, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', content);
+  };
+
+  setMetaContent('meta[name="description"]', 'name', 'description', meta.description);
+  setMetaContent('meta[property="og:title"]', 'property', 'og:title', meta.title);
+  setMetaContent('meta[property="og:description"]', 'property', 'og:description', meta.description);
+
+  if (meta.keywords?.length) {
+    setMetaContent('meta[name="keywords"]', 'name', 'keywords', meta.keywords.join(', '));
+  }
+
+  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  const baseOrigin =
+    typeof window !== 'undefined' && window.location.origin ? window.location.origin : SITE_ORIGIN;
+  canonical.setAttribute('href', `${baseOrigin}${meta.canonicalPath}`);
+
+  let ldScript = document.getElementById('aiplicity-ldjson') as HTMLScriptElement | null;
+  if (!ldScript) {
+    ldScript = document.createElement('script');
+    ldScript.id = 'aiplicity-ldjson';
+    ldScript.type = 'application/ld+json';
+    document.head.appendChild(ldScript);
+  }
+  ldScript.textContent = JSON.stringify(
+    meta.structuredData.length === 1 ? meta.structuredData[0] : meta.structuredData
+  );
+}
+

@@ -9,6 +9,9 @@ import {
   buildProductDetailPath,
   buildClientPath,
 } from './router';
+import { resolveRouteSeo } from './seo';
+import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
+import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 
 test('normalizePathname cleans trailing slashes, query strings, and hashes', () => {
   assert.equal(normalizePathname('/services/'), '/services');
@@ -40,6 +43,7 @@ test('parseRoute resolves all multi-page paths accurately', () => {
     page: 'clients',
     highlightSlug: 'eduverb',
   });
+  assert.deepEqual(parseRoute('/about'), { page: 'about' });
   assert.deepEqual(parseRoute('/solutions'), { page: 'solutions' });
   assert.deepEqual(parseRoute('/pricing'), { page: 'pricing' });
   assert.deepEqual(parseRoute('/contact', '?service=AI%20%26%20Business%20Automation'), {
@@ -58,4 +62,33 @@ test('path builders generate clean encoded URLs', () => {
   assert.equal(buildClientPath('enrc-packers'), '/clients/enrc-packers');
   assert.equal(buildContactPath(), '/contact');
   assert.equal(buildContactPath('SEO Services'), '/contact?service=SEO%20Services');
+});
+
+test('all 10 service divisions provide complete SEO profiles, schemas, and valid internal links', () => {
+  const clientSlugs = new Set(CLIENT_PORTFOLIO.map((c) => c.slug));
+  const productSlugs = new Set(DIGITAL_PRODUCTS.map((p) => p.slug));
+  const seenTitles = new Set<string>();
+
+  assert.equal(SERVICE_DIVISIONS.length, 10);
+
+  for (const div of SERVICE_DIVISIONS) {
+    const profile = SERVICE_SEO_PROFILES[div.slug];
+    assert.ok(profile, `Missing SEO profile for ${div.slug}`);
+    assert.ok(!seenTitles.has(profile.metaTitle), `Duplicate metaTitle for ${div.slug}`);
+    seenTitles.add(profile.metaTitle);
+
+    assert.ok(profile.seoH1.length >= 25, `Short seoH1 for ${div.slug}`);
+    assert.ok(profile.faqs.length >= 5, `Need >= 5 FAQs for ${div.slug}`);
+
+    for (const cSlug of profile.matchedClientSlugs) {
+      assert.ok(clientSlugs.has(cSlug), `Unknown matched client slug ${cSlug} in ${div.slug}`);
+    }
+    for (const pSlug of profile.matchedProductSlugs) {
+      assert.ok(productSlugs.has(pSlug), `Unknown matched product slug ${pSlug} in ${div.slug}`);
+    }
+
+    const seo = resolveRouteSeo({ page: 'service-detail', slug: div.slug });
+    assert.equal(seo.canonicalPath, `/services/${div.slug}`);
+    assert.equal(seo.structuredData.length, 3);
+  }
 });

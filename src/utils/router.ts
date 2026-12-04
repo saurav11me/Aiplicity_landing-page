@@ -5,6 +5,7 @@ export type AppRoute =
   | { page: 'products'; activeProductId?: string }
   | { page: 'product-detail'; slug: string }
   | { page: 'clients'; highlightSlug?: string }
+  | { page: 'about' }
   | { page: 'solutions' }
   | { page: 'pricing' }
   | { page: 'contact'; prefillService?: string };
@@ -52,6 +53,9 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
       return { page: 'clients', highlightSlug: slug };
     }
     return { page: 'clients' };
+  }
+  if (path === '/about') {
+    return { page: 'about' };
   }
   if (path === '/solutions') {
     return { page: 'solutions' };

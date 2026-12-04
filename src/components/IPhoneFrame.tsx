@@ -3,6 +3,7 @@ import { Wifi } from 'lucide-react';
 
 interface IPhoneFrameProps {
   variant?: 'full' | 'half';
+  compact?: boolean;
   className?: string;
   screenClassName?: string;
   children: React.ReactNode;
@@ -14,37 +15,45 @@ interface IPhoneFrameProps {
  */
 export const IPhoneFrame: React.FC<IPhoneFrameProps> = ({
   variant = 'full',
+  compact = false,
   className = '',
   screenClassName = '',
   children,
 }) => {
   const isHalf = variant === 'half';
 
-  const sideButtons = isHalf
-    ? [
-        { side: 'left', top: 'top-[92px]', height: 'h-6' },
-        { side: 'left', top: 'top-[130px]', height: 'h-10' },
-        { side: 'left', top: 'top-[182px]', height: 'h-10' },
-        { side: 'right', top: 'top-[144px]', height: 'h-14' },
-      ]
-    : [
-        { side: 'left', top: 'top-[112px]', height: 'h-7' },
-        { side: 'left', top: 'top-[154px]', height: 'h-12' },
-        { side: 'left', top: 'top-[214px]', height: 'h-12' },
-        { side: 'right', top: 'top-[172px]', height: 'h-16' },
-      ];
+  const sideButtons =
+    isHalf || compact
+      ? [
+          { side: 'left', top: 'top-[86px]', height: 'h-6' },
+          { side: 'left', top: 'top-[122px]', height: 'h-10' },
+          { side: 'left', top: 'top-[174px]', height: 'h-10' },
+          { side: 'right', top: 'top-[136px]', height: 'h-14' },
+        ]
+      : [
+          { side: 'left', top: 'top-[112px]', height: 'h-7' },
+          { side: 'left', top: 'top-[154px]', height: 'h-12' },
+          { side: 'left', top: 'top-[214px]', height: 'h-12' },
+          { side: 'right', top: 'top-[172px]', height: 'h-16' },
+        ];
 
   const outerFrameClass = isHalf
     ? 'w-[320px] sm:w-[364px] rounded-t-[52px] rounded-b-[40px] bg-gradient-to-b from-[#47598F] via-[#1B254A] to-[#0B1026] p-[4px] shadow-[0_36px_90px_-16px_rgba(9,15,46,0.44),0_0_45px_-18px_rgba(56,189,248,0.22)]'
-    : 'w-[312px] sm:w-[356px] rounded-[54px] bg-gradient-to-b from-[#47598F] via-[#1B254A] to-[#0B1026] p-[4px] shadow-[0_44px_120px_-14px_rgba(0,0,0,0.92),0_0_65px_-18px_rgba(56,189,248,0.28)]';
+    : compact
+      ? 'w-[276px] sm:w-[298px] rounded-[46px] bg-gradient-to-b from-[#47598F] via-[#1B254A] to-[#0B1026] p-[3.5px] shadow-[0_34px_80px_-18px_rgba(9,15,46,0.48),0_0_48px_-18px_rgba(0,102,255,0.28)]'
+      : 'w-[312px] sm:w-[356px] rounded-[54px] bg-gradient-to-b from-[#47598F] via-[#1B254A] to-[#0B1026] p-[4px] shadow-[0_44px_120px_-14px_rgba(0,0,0,0.92),0_0_65px_-18px_rgba(56,189,248,0.28)]';
 
   const bezelClass = isHalf
     ? 'rounded-t-[48px] rounded-b-[36px] bg-[#040610] p-[9px]'
-    : 'rounded-[50px] bg-[#040610] p-[10px]';
+    : compact
+      ? 'rounded-[42px] bg-[#040610] p-[8px]'
+      : 'rounded-[50px] bg-[#040610] p-[10px]';
 
   const screenClass = isHalf
     ? 'relative rounded-t-[40px] rounded-b-[28px] bg-gradient-to-b from-[#F8FAFF] via-[#FFFFFF] to-[#F3F6FF] text-[#090F2E] overflow-hidden flex flex-col'
-    : 'relative rounded-[41px] bg-gradient-to-b from-[#F8FAFF] via-[#FFFFFF] to-[#F3F6FF] text-[#090F2E] overflow-hidden flex flex-col min-h-[586px] sm:min-h-[636px]';
+    : compact
+      ? 'relative rounded-[34px] bg-gradient-to-b from-[#F8FAFF] via-[#FFFFFF] to-[#F3F6FF] text-[#090F2E] overflow-hidden flex flex-col min-h-[420px]'
+      : 'relative rounded-[41px] bg-gradient-to-b from-[#F8FAFF] via-[#FFFFFF] to-[#F3F6FF] text-[#090F2E] overflow-hidden flex flex-col min-h-[586px] sm:min-h-[636px]';
 
   return (
     <div className={`relative shrink-0 ${className}`}>
