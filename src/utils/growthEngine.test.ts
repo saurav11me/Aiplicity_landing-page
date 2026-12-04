@@ -1,0 +1,135 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  normalizeDomainInput,
+  isValidDomainOrBrand,
+  calculateGrowthProjection,
+  calculatePricing,
+  validateLeadForm,
+} from './growthEngine';
+
+test('normalizeDomainInput strips protocol, www, and path', () => {
+  assert.equal(normalizeDomainInput('https://www.Aiplicity.io/pricing?ref=1'), 'aiplicity.io');
+  assert.equal(normalizeDomainInput('  http://acme.com/demo '), 'acme.com');
+  assert.equal(normalizeDomainInput(''), '');
+});
+
+test('isValidDomainOrBrand rejects empty or malformed input and accepts valid domains', () => {
+  assert.equal(isValidDomainOrBrand(''), false);
+  assert.equal(isValidDomainOrBrand('a'), false);
+  assert.equal(isValidDomainOrBrand('acme.io'), true);
+  assert.equal(isValidDomainOrBrand('https://novahealth.com'), true);
+});
+
+test('calculateGrowthProjection returns deterministic projections and stack for valid domain', () => {
+  const res = calculateGrowthProjection('https://novahealth.io', 'healthcare');
+  assert.ok(res !== null);
+  assert.equal(res.normalizedDomain, 'novahealth.io');
+  assert.equal(res.industryLabel, 'Healthcare');
+  assert.ok(res.projectedTrafficLiftPct >= 120);
+  assert.equal(res.onboardingWindow, '48–72 hours');
+  assert.ok(res.recommendedStack.includes('SEO Automation'));
+
+  const edtechRes = calculateGrowthProjection('skillforge.edu', 'edtech');
+  assert.ok(edtechRes !== null);
+  assert.equal(edtechRes.industryLabel, 'EdTech & Education');
+  assert.ok(edtechRes.recommendedStack.includes('EduVerb Learning'));
+
+  const logisticsRes = calculateGrowthProjection('swifthaul.io', 'logistics');
+  assert.ok(logisticsRes !== null);
+  assert.equal(logisticsRes.industryLabel, 'Logistics & Auto');
+
+  assert.equal(calculateGrowthProjection('   ', 'saas'), null);
+});
+
+test('calculatePricing computes 20% annual savings accurately', () => {
+  const monthly = calculatePricing('growth', 'monthly');
+  assert.equal(monthly.monthlyEquivalent, 1299);
+  assert.equal(monthly.annualSavings, 0);
+
+  const annual = calculatePricing('growth', 'annual');
+  assert.equal(annual.monthlyEquivalent, 1039);
+  assert.equal(annual.billedAmount, 1039 * 12);
+  assert.equal(annual.annualSavings, (1299 - 1039) * 12);
+});
+
+test('validateLeadForm enforces required fields and email format', () => {
+  const invalid = validateLeadForm({
+    fullName: 'A',
+    email: 'not-an-email',
+    website: '',
+    serviceFocus: '',
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.fullName);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.website);
+  assert.ok(invalid.errors.serviceFocus);
+
+  const valid = validateLeadForm({
+    fullName: 'Aarav Mehta',
+    email: 'aarav@acme.io',
+    website: 'acme.io',
+    serviceFocus: 'Custom Web App & SEO',
+  });
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.errors, {});
+});
+
+import { filterServiceDivisions, validateContactForm } from './growthEngine';
+
+test('filterServiceDivisions filters by category group and deliverable keywords', () => {
+  const sample = [
+    {
+      id: '1',
+      slug: 'website-development',
+      group: 'development' as const,
+      title: 'Website Development',
+      summary: 'Corporate websites and e-commerce builds.',
+      deliverables: ['Business & Corporate Websites', 'UI/UX Design'],
+    },
+    {
+      id: '3',
+      slug: 'ai-business-automation',
+      group: 'automation' as const,
+      title: 'AI & Business Automation',
+      summary: 'End-to-end workflows and chatbots.',
+      deliverables: ['WhatsApp Business Automation', 'CRM & Lead Automation'],
+    },
+  ];
+
+  assert.equal(filterServiceDivisions(sample, 'all', '').length, 2);
+  assert.equal(filterServiceDivisions(sample, 'development', '').length, 1);
+  const whatsappMatches = filterServiceDivisions(sample, 'all', 'whatsapp');
+  assert.equal(whatsappMatches.length, 1);
+  assert.equal(whatsappMatches[0].slug, 'ai-business-automation');
+});
+
+test('validateContactForm validates required fields and phone format cleanly', () => {
+  const invalid = validateContactForm({
+    fullName: 'A',
+    email: 'bad-email',
+    phone: '12',
+    companyOrWebsite: '',
+    selectedService: '',
+    projectNotes: 'short',
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.fullName);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.phone);
+  assert.ok(invalid.errors.selectedService);
+  assert.ok(invalid.errors.projectNotes);
+
+  const valid = validateContactForm({
+    fullName: 'Riya Sharma',
+    email: 'riya@aiplicity.io',
+    phone: '+91 98765 43210',
+    companyOrWebsite: 'aiplicity.io',
+    selectedService: 'AI & Business Automation',
+    projectNotes: 'We need WhatsApp Business Automation and custom CRM workflow integration.',
+  });
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.errors, {});
+});
+
