@@ -261,11 +261,11 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
                 ))}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => scrollToSection('crm-demo-form')}
-                  className="inline-flex items-center gap-2 aiplicity-btn-primary text-white text-sm font-bold px-6 py-3.5 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20"
+                  className="inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white text-sm font-bold px-6 py-3.5 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20"
                 >
                   <span>Book a Demo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -273,7 +273,7 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
                 <button
                   type="button"
                   onClick={() => scrollToSection('crm-dashboard-preview')}
-                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#090F2E] border border-[#DCE5FA] text-sm font-bold px-5 py-3.5 rounded-xl transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#090F2E] border border-[#DCE5FA] text-sm font-bold px-5 py-3.5 rounded-xl transition-colors cursor-pointer"
                 >
                   <span>Explore Live Dashboard</span>
                 </button>
@@ -375,7 +375,7 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
                     key={mod.id}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.12 }}
+                    viewport={{ once: true, amount: 0.05 }}
                     transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
                     className={`rounded-[28px] border ${style.border} ${style.bg} p-6 shadow-[0_18px_44px_-22px_rgba(9,15,46,0.16)] flex flex-col justify-between hover:border-[#0066FF] transition-colors`}
                   >
@@ -426,7 +426,7 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
                     key={aud.role}
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 0.05 }}
                     transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
                     className="rounded-[26px] bg-white/95 border border-[#DCE5FA] p-6 shadow-sm flex flex-col justify-between"
                   >

@@ -126,11 +126,11 @@ export const CrmHeroDashboardVisual: React.FC<{ onExploreClick: () => void }> = 
         </div>
       </div>
 
-      {/* Sidebar + Main App Workspace Split */}
-      <div className="grid grid-cols-12 min-h-[300px]">
+      {/* Sidebar + Main App Workspace Split (Stacks gracefully on 375px mobile) */}
+      <div className="grid grid-cols-1 sm:grid-cols-12 min-h-[300px]">
         {/* Persistent Dark Sidebar */}
-        <div className="col-span-4 sm:col-span-3 bg-[#060B22] border-r border-white/10 p-2.5 space-y-1">
-          <div className="px-2 py-1.5 mb-2 rounded-lg bg-white/[0.06] border border-white/10">
+        <div className="sm:col-span-3 bg-[#060B22] border-b sm:border-b-0 sm:border-r border-white/10 p-2.5 flex flex-wrap sm:block gap-1 sm:space-y-1">
+          <div className="hidden sm:block px-2 py-1.5 mb-2 rounded-lg bg-white/[0.06] border border-white/10">
             <div className="text-[8px] font-bold uppercase tracking-wider text-[#38BDF8]">
               Demo Academy
             </div>
@@ -148,7 +148,7 @@ export const CrmHeroDashboardVisual: React.FC<{ onExploreClick: () => void }> = 
             return (
               <div
                 key={nav.label}
-                className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-[10px] font-semibold ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-lg text-[10px] font-semibold ${
                   nav.active
                     ? 'bg-gradient-to-r from-[#0066FF] to-[#5B3DF5] text-white shadow-sm'
                     : 'text-slate-400'
@@ -162,7 +162,7 @@ export const CrmHeroDashboardVisual: React.FC<{ onExploreClick: () => void }> = 
         </div>
 
         {/* Light App Content Body (Realistic SaaS Admin Interior!) */}
-        <div className="col-span-8 sm:col-span-9 bg-[#F5F8FF] text-[#090F2E] p-3.5 space-y-3">
+        <div className="sm:col-span-9 bg-[#F5F8FF] text-[#090F2E] p-3.5 space-y-3">
           {/* KPI Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
@@ -384,11 +384,11 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
 
           {/* Mobile Horizontal Tabs + Desktop Persistent Sidebar */}
           <div className="flex flex-col lg:flex-row min-h-[540px]">
-            {/* Persistent SaaS Sidebar */}
+            {/* Responsive Module Grid (Mobile 2x3 / Tablet 3x2) + Desktop Persistent Sidebar */}
             <aside
               role="tablist"
               aria-label="Workspace modules navigation"
-              className="lg:w-64 bg-[#070B24] border-b lg:border-b-0 lg:border-r border-white/10 p-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible shrink-0"
+              className="lg:w-64 bg-[#070B24] border-b lg:border-b-0 lg:border-r border-white/10 p-3 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-1.5 shrink-0"
             >
               <div className="hidden lg:block px-3 pt-1 pb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
                 Institute Workspace
@@ -404,15 +404,15 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
                     aria-selected={isSelected}
                     type="button"
                     onClick={() => setActiveTab(item.id)}
-                    className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                    className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer shrink-0 ${
                       isSelected
                         ? 'bg-gradient-to-r from-[#0066FF] to-[#5B3DF5] text-white shadow-lg shadow-[#0066FF]/25'
-                        : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                        : 'text-slate-300 bg-white/[0.03] lg:bg-transparent hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4 shrink-0" />
-                      <span>{item.label}</span>
+                    <span className="flex items-center gap-2 min-w-0">
+                      <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
                     </span>
                     {item.badge && (
                       <span
@@ -570,15 +570,15 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
                     className="space-y-4"
                   >
                     <div className="rounded-2xl bg-white border border-[#DCE5FA] p-3.5 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="relative">
+                      <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <div className="relative w-full sm:w-48">
                           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             value={leadQuery}
                             onChange={(e) => setLeadQuery(e.target.value)}
                             placeholder="Search student or course..."
-                            className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs w-48 focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
+                            className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs w-full focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
                           />
                         </div>
                         {['All', 'Website', 'Meta Ads', 'Referral', 'Walk-in'].map((src) => (
@@ -597,12 +597,12 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-2 text-[11px] font-bold">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                         <div className="flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
                           <button
                             type="button"
                             onClick={() => setLeadViewMode('table')}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md cursor-pointer ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md cursor-pointer whitespace-nowrap ${
                               leadViewMode === 'table' ? 'bg-white shadow-2xs text-[#0066FF]' : 'text-slate-600'
                             }`}
                           >
@@ -612,7 +612,7 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setLeadViewMode('kanban')}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md cursor-pointer ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md cursor-pointer whitespace-nowrap ${
                               leadViewMode === 'kanban' ? 'bg-white shadow-2xs text-[#0066FF]' : 'text-slate-600'
                             }`}
                           >
@@ -620,10 +620,10 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
                             <span>Kanban</span>
                           </button>
                         </div>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap">
                           <Download className="w-3.5 h-3.5" /> Export
                         </span>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 whitespace-nowrap">
                           <Trash2 className="w-3.5 h-3.5" /> Recycle Bin
                         </span>
                       </div>
@@ -668,14 +668,14 @@ export const CrmWorkspaceWalkthrough: React.FC = () => {
                             ))}
                           </div>
                         ) : (
-                          <div className="grid grid-cols-3 gap-2.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             {(['Demo Scheduled', 'Counselling Done', 'Enrolled'] as const).map((col) => {
                               const colLeads = filteredLeads.filter((l) => l.stage === col);
                               return (
                                 <div key={col} className="rounded-2xl bg-white border border-[#DCE5FA] p-3">
-                                  <div className="text-xs font-extrabold pb-2 border-b border-slate-100 flex justify-between">
+                                  <div className="text-xs font-extrabold pb-2 border-b border-slate-100 flex items-center justify-between gap-2">
                                     <span>{col}</span>
-                                    <span className="text-[#0066FF]">{colLeads.length}</span>
+                                    <span className="text-[#0066FF] shrink-0">{colLeads.length}</span>
                                   </div>
                                   <div className="mt-2.5 space-y-2">
                                     {colLeads.map((l) => (

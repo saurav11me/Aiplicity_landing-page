@@ -116,7 +116,7 @@ const ScrollWord: React.FC<{
   return (
     <motion.span
       style={{ opacity, y }}
-      className={`inline-block mr-[0.26em] will-change-[opacity,transform] ${
+      className={`inline-block mr-[0.26em] max-lg:!opacity-100 max-lg:!transform-none will-change-[opacity,transform] ${
         isAccent ? 'text-[#0066FF]' : 'text-[#090F2E]'
       }`}
     >
@@ -164,9 +164,9 @@ export const CrmNarrativeAndBentoSection: React.FC<{
 
   return (
     <section className="bg-white overflow-x-clip">
-      {/* Pinned Word-by-Word Scroll Reveal */}
-      <div ref={narrativeRef} className="relative min-h-[165vh]">
-        <div className="sticky top-16 min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-12">
+      {/* Pinned Word-by-Word Scroll Reveal (Desktop only sticky; crisp flow on mobile/tablet) */}
+      <div ref={narrativeRef} className="relative py-12 lg:py-0 lg:min-h-[165vh]">
+        <div className="lg:sticky lg:top-16 lg:min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 lg:py-12">
           <div className="max-w-[1120px] w-full mx-auto">
             <motion.div style={{ opacity: headerOpacity }} className="text-center max-w-3xl mx-auto">
               <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wide">
@@ -322,6 +322,7 @@ export const CrmNarrativeAndBentoSection: React.FC<{
                   style={{ opacity: c2Opacity, x: c2X, y: c2Y, rotate: c2Rotate }}
                   className="max-lg:!opacity-100 max-lg:!transform-none relative overflow-hidden rounded-[28px] bg-[#090F2E] text-white border border-[#223069] p-6 shadow-[0_24px_60px_-20px_rgba(9,15,46,0.45)] will-change-transform"
                 >
+                  {/* Card 02 Background Layer Glow stays contained; Header responsive */}
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <GlossySaaSModuleIcon className="w-11 h-11 shrink-0" />

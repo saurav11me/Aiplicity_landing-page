@@ -361,8 +361,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           />
         </a>
 
-        {/* Zone 2: Single-line Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-[13px] lg:text-sm font-medium text-slate-600">
+        {/* Zone 2: Single-line Navigation Links (Desktop lg+) */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 lg:gap-5 xl:gap-6 text-[13px] lg:text-sm font-medium text-slate-600">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
@@ -465,7 +465,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -483,7 +483,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.99 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden md:block absolute left-0 right-0 top-full pt-2.5 z-50"
+            className="hidden lg:block absolute left-0 right-0 top-full pt-2.5 z-50"
           >
             <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
               <div className="rounded-[28px] bg-white border border-[#DCE5FA] shadow-[0_32px_80px_-16px_rgba(9,15,46,0.22)] p-6 lg:p-7 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
@@ -722,7 +722,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-slate-200 bg-white overflow-hidden"
+            className="lg:hidden border-t border-slate-200 bg-white overflow-hidden"
           >
             <div className="px-4 py-4 space-y-2">
               <a
