@@ -17,6 +17,13 @@ import {
   SCRNR_FEATURE_MODULES,
   SCRNR_QUESTION_TYPES,
 } from '../data/scrnrProductData';
+import {
+  SEO_ALL_CAPABILITIES,
+  SEO_ARTICLE_CREDIT_COST,
+  SEO_BILLING_PLANS,
+  SEO_FAQS,
+  SEO_SIX_PILLARS,
+} from '../data/seoProductData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 
 test('normalizePathname cleans trailing slashes, query strings, and hashes', () => {
@@ -116,4 +123,24 @@ test('Scrnr product page provides all 12 modules, 15 question formats, and SEO s
   assert.equal(SCRNR_QUESTION_TYPES.length, 15);
   assert.equal(SCRNR_FEATURE_MODULES.length, 12);
   assert.ok(SCRNR_FAQS.length >= 5);
+});
+
+test('SEO Automation product page aligns billing plans, 2-credit cost, 17 capabilities, and SEO schemas', () => {
+  const seoMeta = resolveRouteSeo({ page: 'product-detail', slug: 'seo-automation' });
+  assert.equal(seoMeta.canonicalPath, '/products/seo-automation');
+  assert.ok(seoMeta.title.includes('AI SEO Research'));
+  assert.equal(seoMeta.structuredData.length, 2);
+  assert.equal(SEO_ARTICLE_CREDIT_COST, 2);
+  assert.equal(SEO_SIX_PILLARS.length, 6);
+  assert.equal(SEO_ALL_CAPABILITIES.length, 17);
+  assert.equal(SEO_BILLING_PLANS.length, 3);
+  assert.deepEqual(
+    SEO_BILLING_PLANS.map((p) => [p.name, p.priceInrMonthly, p.priceUsdMonthly, p.creditsPerMonth]),
+    [
+      ['Starter', 1499, 19, 30],
+      ['Small Business', 2999, 39, 80],
+      ['Agency', 4999, 59, 150],
+    ]
+  );
+  assert.ok(SEO_FAQS.length >= 5);
 });

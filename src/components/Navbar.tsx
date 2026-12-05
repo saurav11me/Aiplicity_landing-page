@@ -175,8 +175,9 @@ const PRODUCT_MENU_META: Record<
     icon: ClipboardCheck,
   },
   'seo-automation': {
-    title: 'SEO · SEO Automation',
-    caption: 'Technical site audits, keyword clusters & daily SERP tracking.',
+    title: 'SEO · AI SEO & Publishing',
+    caption: 'Keyword research, 2-credit AI articles, WordPress/Headless sync & GSC insights.',
+    badge: 'NEW!',
     icon: Search,
   },
   travel: {

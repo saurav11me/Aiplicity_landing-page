@@ -19,6 +19,8 @@ import { CrmProductPage } from '../components/CrmProductPage';
 import { CrmHeroDashboardVisual } from '../components/CrmDashboardPreview';
 import { ScrnrProductPage } from '../components/ScrnrProductPage';
 import { ScrnrHeroDashboardVisual } from '../components/ScrnrWorkspacePreview';
+import { SeoProductPage } from '../components/SeoProductPage';
+import { SeoHeroDashboardVisual } from '../components/SeoWorkspacePreview';
 import {
   GlossyGlobeAdsIcon,
   GlossyGrowthOrbIcon,
@@ -171,6 +173,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div className="space-y-4">
               <ScrnrHeroDashboardVisual onExploreClick={() => onNavigate(buildProductDetailPath('scrnr'))} />
             </div>
+          ) : product.id === 'seo-automation' && showPageLink ? (
+            <div className="space-y-4">
+              <SeoHeroDashboardVisual
+                onExploreClick={() => onNavigate(buildProductDetailPath('seo-automation'))}
+              />
+            </div>
           ) : (
             <div
               className={`h-full rounded-3xl ${product.panelBg} border border-black/5 p-6 sm:p-8 flex flex-col justify-between`}
@@ -211,6 +219,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
   if (selectedSlug === 'scrnr' || selectedSlug === 'assessment') {
     return <ScrnrProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
+  }
+
+  if (selectedSlug === 'seo-automation' || selectedSlug === 'seo') {
+    return <SeoProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
   }
 
   if (selectedSlug) {

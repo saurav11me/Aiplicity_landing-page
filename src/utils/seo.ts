@@ -2,6 +2,7 @@ import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/a
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 import { CRM_FAQS } from '../data/crmProductData';
 import { SCRNR_FAQS } from '../data/scrnrProductData';
+import { SEO_FAQS } from '../data/seoProductData';
 import { AppRoute } from './router';
 
 export interface RouteSeoMetadata {
@@ -196,6 +197,46 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: SCRNR_FAQS.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        };
+      }
+      if (prod?.slug === 'seo-automation') {
+        return {
+          title: 'AI SEO Research, Content & Publishing Platform | Aiplicity',
+          description:
+            'Research keywords, generate structured articles, publish to WordPress, Shopify, Webflow, Blogger or custom Headless APIs, and improve via Google Search Console and GA4.',
+          canonicalPath: '/products/seo-automation',
+          keywords: [
+            'ai seo research platform',
+            'ai article generator and publisher',
+            'wordpress seo automation api',
+            'google search console ctr optimizer',
+            'keyword gap and rank tracker saas',
+          ],
+          structuredData: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: 'Aiplicity SEO Automation — AI SEO Research, Content & Publishing Platform',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web Browser',
+              description:
+                'Unified SEO workspace covering Website setup, Keyword Planner & Gap, Domain Explorer, 2-credit Article Generation, Writing Assistant, WordPress/Shopify/Webflow/Blogger/Headless publishing, Site Audit & GSC/GA4 insights.',
+              url: `${SITE_ORIGIN}/products/seo-automation`,
+              provider: BASE_ORG_SCHEMA,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: SEO_FAQS.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question,
                 acceptedAnswer: {
