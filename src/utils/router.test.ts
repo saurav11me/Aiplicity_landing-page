@@ -11,6 +11,7 @@ import {
 } from './router';
 import { resolveRouteSeo } from './seo';
 import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
+import { CRM_FAQS, CRM_FEATURE_INVENTORY } from '../data/crmProductData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 
 test('normalizePathname cleans trailing slashes, query strings, and hashes', () => {
@@ -91,4 +92,13 @@ test('all 10 service divisions provide complete SEO profiles, schemas, and valid
     assert.equal(seo.canonicalPath, `/services/${div.slug}`);
     assert.equal(seo.structuredData.length, 3);
   }
+});
+
+test('CRM product page provides complete module inventory, FAQs, and SoftwareApplication SEO schemas', () => {
+  const crmSeo = resolveRouteSeo({ page: 'product-detail', slug: 'crm' });
+  assert.equal(crmSeo.canonicalPath, '/products/crm');
+  assert.ok(crmSeo.title.includes('Institute Management Platform'));
+  assert.equal(crmSeo.structuredData.length, 2);
+  assert.ok(CRM_FEATURE_INVENTORY.length >= 12);
+  assert.ok(CRM_FAQS.length >= 5);
 });

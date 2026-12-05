@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,6 +15,15 @@ import {
 } from 'lucide-react';
 import { DIGITAL_PRODUCTS, DigitalProductItem } from '../data/aiplicityData';
 import { buildContactPath, buildProductDetailPath } from '../utils/router';
+import { CrmProductPage } from '../components/CrmProductPage';
+import { CrmHeroDashboardVisual } from '../components/CrmDashboardPreview';
+import {
+  GlossyGlobeAdsIcon,
+  GlossyGrowthOrbIcon,
+  GlossySaaSModuleIcon,
+  GlossySparkleGemIcon,
+  GlossyWorkflowIcon,
+} from '../components/Brand3DIcons';
 
 interface ProductsPageProps {
   initialProductId?: string;
@@ -28,6 +38,26 @@ const PRODUCT_ICONS: Record<DigitalProductItem['id'], React.ComponentType<{ clas
   'seo-automation': Search,
   travel: Plane,
   eduverb: GraduationCap,
+};
+
+const PRODUCT_3D_ICONS: Record<DigitalProductItem['id'], React.FC<{ className?: string }>> = {
+  crm: GlossyWorkflowIcon,
+  assessment: GlossySaaSModuleIcon,
+  'seo-automation': GlossyGrowthOrbIcon,
+  travel: GlossyGlobeAdsIcon,
+  eduverb: GlossySparkleGemIcon,
+};
+
+const PRODUCT_STAGE_SURFACES: Record<DigitalProductItem['id'], string> = {
+  crm: 'border-[#DCE5FF] bg-[radial-gradient(circle_at_82%_14%,#E0EEFF_0%,#EFE9FF_54%,#FFF1F5_100%)]',
+  assessment:
+    'border-[#CFEFE4] bg-[radial-gradient(circle_at_82%_14%,#DCFCE7_0%,#E6F7FF_56%,#F2EEFF_100%)]',
+  'seo-automation':
+    'border-[#E5DCFA] bg-[radial-gradient(circle_at_82%_14%,#F3E8FF_0%,#E6F0FF_56%,#ECFDF5_100%)]',
+  travel:
+    'border-[#BAE6FD] bg-[radial-gradient(circle_at_82%_14%,#E0F2FE_0%,#EFF6FF_56%,#FFF7ED_100%)]',
+  eduverb:
+    'border-[#F6DDD6] bg-[radial-gradient(circle_at_82%_14%,#FFEAD5_0%,#FCE7F3_54%,#EEF2FF_100%)]',
 };
 
 const findProductByKey = (key?: string): DigitalProductItem | undefined => {
@@ -131,37 +161,47 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         </div>
 
         <div className="lg:col-span-5">
-          <div
-            className={`h-full rounded-3xl ${product.panelBg} border border-black/5 p-6 sm:p-8 flex flex-col justify-between`}
-          >
-            <div className="flex items-center justify-between gap-4">
-              <div
-                className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shadow-md"
-                style={{ backgroundColor: product.accentColor }}
-              >
-                <Icon className="w-6 h-6" />
-              </div>
-              <div className="text-right">
-                <div className="text-2xl font-extrabold text-[#090F2E] font-mono-nums">
-                  {product.primaryMetric}
-                </div>
-                <div className="text-xs text-slate-600">{product.primaryMetricLabel}</div>
-              </div>
+          {product.id === 'crm' && showPageLink ? (
+            <div className="space-y-4">
+              <CrmHeroDashboardVisual onExploreClick={() => onNavigate(buildProductDetailPath('crm'))} />
             </div>
+          ) : (
+            <div
+              className={`h-full rounded-3xl ${product.panelBg} border border-black/5 p-6 sm:p-8 flex flex-col justify-between`}
+            >
+              <div className="flex items-center justify-between gap-4">
+                <div
+                  className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shadow-md"
+                  style={{ backgroundColor: product.accentColor }}
+                >
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-extrabold text-[#090F2E] font-mono-nums">
+                    {product.primaryMetric}
+                  </div>
+                  <div className="text-xs text-slate-600">{product.primaryMetricLabel}</div>
+                </div>
+              </div>
 
-            <div className="mt-6 space-y-3">
-              {product.modules.map((mod) => (
-                <div key={mod.title} className="bg-white rounded-2xl border border-black/5 p-4 shadow-sm">
-                  <div className="text-sm font-bold text-[#090F2E]">{mod.title}</div>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">{mod.detail}</p>
-                </div>
-              ))}
+              <div className="mt-6 space-y-3">
+                {product.modules.map((mod) => (
+                  <div key={mod.title} className="bg-white rounded-2xl border border-black/5 p-4 shadow-sm">
+                    <div className="text-sm font-bold text-[#090F2E]">{mod.title}</div>
+                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">{mod.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     );
   };
+
+  if (selectedSlug === 'crm') {
+    return <CrmProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
+  }
 
   if (selectedSlug) {
     const product = findProductByKey(selectedSlug);
@@ -192,7 +232,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
     return (
       <article className="bg-white pb-20">
         {/* Dedicated Product Page Hero */}
-        <section className="pt-10 pb-14 bg-[#FAFAFC] border-b border-slate-200/80">
+        <section className="pt-10 pb-14 bg-[radial-gradient(circle_at_15%_12%,#EEF5FF_0%,#F6F1FF_44%,#FFF5F0_84%,#FFFFFF_100%)] border-b border-[#DCE5FA]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-slate-500">
               <button
@@ -305,7 +345,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
   return (
     <div className="bg-white pb-20">
-      <section className="pt-12 pb-14 bg-[#FAFAFC] border-b border-slate-200/80">
+      <section className="pt-12 pb-14 bg-[radial-gradient(circle_at_15%_12%,#EEF5FF_0%,#F6F1FF_44%,#FFF5F0_84%,#FFFFFF_100%)] border-b border-[#DCE5FA]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold text-[#0066FF]">
@@ -326,10 +366,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div
             role="tablist"
             aria-label="Aiplicity digital products selector"
-            className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
+            className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"
           >
             {DIGITAL_PRODUCTS.map((product) => {
-              const Icon = PRODUCT_ICONS[product.id];
+              const Icon3D = PRODUCT_3D_ICONS[product.id];
               const isSelected = product.id === activeId;
               return (
                 <button
@@ -338,27 +378,25 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   aria-selected={isSelected}
                   type="button"
                   onClick={() => setActiveId(product.id)}
-                  className={`text-left rounded-2xl border p-4 transition-all cursor-pointer ${
+                  className={`text-left rounded-[22px] border p-4 sm:p-5 transition-all duration-150 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#090F2E] text-white border-[#090F2E] shadow-md'
-                      : 'bg-white text-[#090F2E] border-slate-200 hover:border-slate-300'
+                      ? 'bg-gradient-to-br from-[#090F2E] via-[#131F5A] to-[#231955] text-white border-[#1E2E70] shadow-[0_18px_40px_-14px_rgba(9,15,46,0.45)]'
+                      : 'bg-white/95 text-[#090F2E] border-[#E2EAF8] hover:border-[#0066FF]'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-white/15 text-white' : 'bg-slate-100 text-[#090F2E]'
+                  <div className="flex items-center justify-between gap-2">
+                    <Icon3D className="w-10 h-10 shrink-0 drop-shadow-[0_8px_14px_rgba(9,15,46,0.2)]" />
+                    <span
+                      className={`text-xs font-mono-nums font-bold ${
+                        isSelected ? 'text-[#38BDF8]' : 'text-slate-400'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-xs font-mono-nums font-bold opacity-70">
                       {product.number}
                     </span>
                   </div>
-                  <div className="mt-3 text-base font-bold">{product.name}</div>
+                  <div className="mt-3.5 font-display text-base font-extrabold">{product.name}</div>
                   <div
-                    className={`mt-0.5 text-xs ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}
+                    className={`mt-0.5 text-xs ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}
                   >
                     {product.badgeLabel}
                   </div>
@@ -375,46 +413,46 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
         {/* All 5 Digital Products Overview Matrix */}
         <div className="mt-14">
-          <h2 className="text-2xl font-extrabold text-[#090F2E] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#090F2E] tracking-tight">
             All 5 Aiplicity Platforms at a Glance
           </h2>
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {DIGITAL_PRODUCTS.map((item) => {
-              const ItemIcon = PRODUCT_ICONS[item.id];
+            {DIGITAL_PRODUCTS.map((item, idx) => {
+              const Icon3D = PRODUCT_3D_ICONS[item.id];
+              const surface = PRODUCT_STAGE_SURFACES[item.id];
               return (
-                <div
+                <motion.div
                   key={item.id}
-                  className="rounded-3xl border border-slate-200 bg-[#FAFAFC] p-6 flex flex-col justify-between"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  className={`rounded-[28px] border ${surface} p-6 flex flex-col justify-between shadow-[0_18px_40px_-22px_rgba(9,15,46,0.16)]`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div
-                          className="w-10 h-10 rounded-xl text-white flex items-center justify-center"
-                          style={{ backgroundColor: item.accentColor }}
-                        >
-                          <ItemIcon className="w-5 h-5" />
-                        </div>
+                        <Icon3D className="w-11 h-11 shrink-0 drop-shadow-sm" />
                         <div>
                           <div className="text-base font-extrabold text-[#090F2E]">{item.name}</div>
-                          <div className="text-xs text-slate-500">{item.badgeLabel}</div>
+                          <div className="text-xs font-semibold text-slate-600">{item.badgeLabel}</div>
                         </div>
                       </div>
-                      <span className="text-xs font-mono-nums font-bold text-slate-400">
+                      <span className="text-xs font-mono-nums font-bold px-2 py-0.5 rounded-md bg-white/80 text-[#090F2E]">
                         {item.number}
                       </span>
                     </div>
-                    <p className="mt-3 text-sm font-semibold text-[#090F2E]">{item.headline}</p>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-4 text-sm font-bold text-[#090F2E] leading-snug">{item.headline}</p>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                  <div className="mt-5 pt-4 border-t border-black/10 flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => onNavigate(buildProductDetailPath(item.slug))}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#090F2E] hover:text-[#0066FF] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#090F2E] hover:text-[#0066FF] cursor-pointer"
                     >
                       <Layers className="w-3.5 h-3.5" />
                       <span>Open product page</span>
@@ -422,13 +460,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenLeadModal(item.name)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0066FF] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
                     >
                       <span>Book live demo</span>
                       <Sparkles className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

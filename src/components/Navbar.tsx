@@ -164,8 +164,8 @@ const PRODUCT_MENU_META: Record<
   }
 > = {
   crm: {
-    title: 'CRM · Educational CRM',
-    caption: 'Student inquiries, counselor pipelines, demo & fee reminders.',
+    title: 'CRM · Institute Platform',
+    caption: 'Institute Management Platform: Admissions, Fees, LMS & Placements.',
     icon: Database,
   },
   assessment: {

@@ -1,5 +1,6 @@
 import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
+import { CRM_FAQS } from '../data/crmProductData';
 import { AppRoute } from './router';
 
 export interface RouteSeoMetadata {
@@ -125,13 +126,53 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
         route.page === 'product-detail'
           ? DIGITAL_PRODUCTS.find((p) => p.slug === route.slug)
           : undefined;
+      if (prod?.slug === 'crm') {
+        return {
+          title: 'Institute Management Platform — Admissions CRM, LMS & Placements | Aiplicity',
+          description:
+            'Your Institute from first enquiry to placement: manage admissions pipelines, student records, fee ledgers, batches, LMS videos & materials, HR, and placements in one connected workspace.',
+          canonicalPath: '/products/crm',
+          keywords: [
+            'institute management platform',
+            'admissions crm for training institutes',
+            'coaching lms and fee ledger software',
+            'placement crm software',
+            'student management system india',
+          ],
+          structuredData: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: 'Aiplicity Institute Management Platform (CRM + LMS + Placements)',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web Browser',
+              description:
+                'Unified institute operations platform covering Admissions CRM, Student Directory, Fee Ledgers, Batches, Chapter Video & Study Resource LMS, Placement CRM, Staff Attendance & Team Chat.',
+              url: `${SITE_ORIGIN}/products/crm`,
+              provider: BASE_ORG_SCHEMA,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: CRM_FAQS.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        };
+      }
       return {
         title: prod
           ? `${prod.name} (${prod.badgeLabel}) — White-Label SaaS Suite | Aiplicity`
           : 'Digital Products — Educational CRM, Scrnr, SEO Automation, Travel & EduVerb | Aiplicity',
         description: prod
           ? prod.description
-          : 'Deploy ready-to-launch Aiplicity SaaS products: Educational CRM, Scrnr assessments, SEO Automation, Travel Super Website, and EduVerb coding for kids.',
+          : 'Deploy ready-to-launch Aiplicity SaaS products: Institute Management CRM, Scrnr assessments, SEO Automation, Travel Super Website, and EduVerb coding for kids.',
         canonicalPath: prod ? `/products/${prod.slug}` : '/products',
         structuredData: [BASE_ORG_SCHEMA],
       };
