@@ -12,6 +12,11 @@ import {
 import { resolveRouteSeo } from './seo';
 import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
 import { CRM_FAQS, CRM_FEATURE_INVENTORY } from '../data/crmProductData';
+import {
+  SCRNR_FAQS,
+  SCRNR_FEATURE_MODULES,
+  SCRNR_QUESTION_TYPES,
+} from '../data/scrnrProductData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 
 test('normalizePathname cleans trailing slashes, query strings, and hashes', () => {
@@ -101,4 +106,14 @@ test('CRM product page provides complete module inventory, FAQs, and SoftwareApp
   assert.equal(crmSeo.structuredData.length, 2);
   assert.ok(CRM_FEATURE_INVENTORY.length >= 12);
   assert.ok(CRM_FAQS.length >= 5);
+});
+
+test('Scrnr product page provides all 12 modules, 15 question formats, and SEO schemas', () => {
+  const scrnrSeo = resolveRouteSeo({ page: 'product-detail', slug: 'scrnr' });
+  assert.equal(scrnrSeo.canonicalPath, '/products/scrnr');
+  assert.ok(scrnrSeo.title.includes('Scrnr Assessment Platform'));
+  assert.equal(scrnrSeo.structuredData.length, 2);
+  assert.equal(SCRNR_QUESTION_TYPES.length, 15);
+  assert.equal(SCRNR_FEATURE_MODULES.length, 12);
+  assert.ok(SCRNR_FAQS.length >= 5);
 });

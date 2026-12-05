@@ -17,6 +17,8 @@ import { DIGITAL_PRODUCTS, DigitalProductItem } from '../data/aiplicityData';
 import { buildContactPath, buildProductDetailPath } from '../utils/router';
 import { CrmProductPage } from '../components/CrmProductPage';
 import { CrmHeroDashboardVisual } from '../components/CrmDashboardPreview';
+import { ScrnrProductPage } from '../components/ScrnrProductPage';
+import { ScrnrHeroDashboardVisual } from '../components/ScrnrWorkspacePreview';
 import {
   GlossyGlobeAdsIcon,
   GlossyGrowthOrbIcon,
@@ -165,6 +167,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div className="space-y-4">
               <CrmHeroDashboardVisual onExploreClick={() => onNavigate(buildProductDetailPath('crm'))} />
             </div>
+          ) : product.id === 'assessment' && showPageLink ? (
+            <div className="space-y-4">
+              <ScrnrHeroDashboardVisual onExploreClick={() => onNavigate(buildProductDetailPath('scrnr'))} />
+            </div>
           ) : (
             <div
               className={`h-full rounded-3xl ${product.panelBg} border border-black/5 p-6 sm:p-8 flex flex-col justify-between`}
@@ -201,6 +207,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
   if (selectedSlug === 'crm') {
     return <CrmProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
+  }
+
+  if (selectedSlug === 'scrnr' || selectedSlug === 'assessment') {
+    return <ScrnrProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
   }
 
   if (selectedSlug) {

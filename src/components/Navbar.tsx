@@ -170,7 +170,7 @@ const PRODUCT_MENU_META: Record<
   },
   assessment: {
     title: 'Scrnr · Assessment Platform',
-    caption: 'Online exams, skill tests, proctoring & instant scorecards.',
+    caption: '15 question formats, Coding (5 langs), SQL, AI Studio & TPO workspaces.',
     badge: 'NEW!',
     icon: ClipboardCheck,
   },

@@ -1,6 +1,7 @@
 import { CLIENT_PORTFOLIO, DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 import { CRM_FAQS } from '../data/crmProductData';
+import { SCRNR_FAQS } from '../data/scrnrProductData';
 import { AppRoute } from './router';
 
 export interface RouteSeoMetadata {
@@ -155,6 +156,46 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: CRM_FAQS.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        };
+      }
+      if (prod?.slug === 'scrnr') {
+        return {
+          title: 'Scrnr Assessment Platform — Coding, SQL, Communication & TPO Suites | Aiplicity',
+          description:
+            'Run multi-section tests with 15 question types, browser Coding (Java, Python, JS, C++, C) & SQL labs, Listening/Speaking evaluation, AI Studio, TPO/HOD mixed CSV workspaces, policy proctoring, and ATS/SAML integrations.',
+          canonicalPath: '/products/scrnr',
+          keywords: [
+            'online coding assessment platform',
+            'sql skill testing software',
+            'college tpo campus drive platform',
+            'communication skills test platform',
+            'proctored exam software india',
+          ],
+          structuredData: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: 'Scrnr Assessment Platform by Aiplicity',
+              applicationCategory: 'EducationalApplication',
+              operatingSystem: 'Web Browser',
+              description:
+                'Enterprise assessment & campus drive platform supporting 15 question formats, 5 coding languages, SQL schema testing, communication rubrics, TPO/HOD workspaces, policy proctoring, and Google/SAML/ATS integrations.',
+              url: `${SITE_ORIGIN}/products/scrnr`,
+              provider: BASE_ORG_SCHEMA,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: SCRNR_FAQS.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question,
                 acceptedAnswer: {
