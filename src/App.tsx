@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Navbar } from './components/Navbar';
@@ -30,8 +30,42 @@ import {
   GrowthProjection,
   IndustryId,
 } from './utils/growthEngine';
+import { DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from './data/aiplicityData';
 import { AppRoute, parseRoute } from './utils/router';
 import { applyRouteSeo } from './utils/seo';
+
+function resolveRouteKey(route: AppRoute): string {
+  switch (route.page) {
+    case 'service-detail':
+      return `service-detail:${route.slug}`;
+    case 'product-detail':
+      return `product-detail:${route.slug}`;
+    case 'products':
+      return `products:${route.activeProductId || ''}`;
+    case 'clients':
+      return `clients:${route.highlightSlug || ''}`;
+    case 'contact':
+      return `contact:${route.prefillService || ''}`;
+    default:
+      return route.page;
+  }
+}
+
+function resolveRouteLeadService(route: AppRoute): string {
+  if (route.page === 'product-detail') {
+    const prod = DIGITAL_PRODUCTS.find((p) => p.slug === route.slug || p.id === route.slug);
+    if (prod) return prod.name;
+  }
+  if (route.page === 'service-detail') {
+    const svc = SERVICE_DIVISIONS.find((s) => s.slug === route.slug);
+    if (svc) return svc.title;
+  }
+  if (route.page === 'products') return 'Aiplicity Software Suite';
+  if (route.page === 'services') return 'Service Divisions Roadmap';
+  if (route.page === 'solutions') return 'Industry Transformation Consultation';
+  if (route.page === 'clients') return 'Custom Website / App Project';
+  return 'Full Growth Ecosystem';
+}
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
@@ -47,9 +81,25 @@ export default function App() {
 
   const { scrollYProgress, scrollY } = useScroll();
 
+  const routeKey = resolveRouteKey(route);
+
   useEffect(() => {
     applyRouteSeo(route);
   }, [route]);
+
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const rafId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      document.documentElement.scrollTop = 0;
+    });
+    const isDesktopNonHome = route.page !== 'home' && window.innerWidth >= 768;
+    setShowFloatingCta(isDesktopNonHome);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [routeKey, route.page]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -60,7 +110,10 @@ export default function App() {
   }, []);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    const shouldShow = latest > 520;
+    const isDesktopNonHome =
+      route.page !== 'home' && typeof window !== 'undefined' && window.innerWidth >= 768;
+    const threshold = route.page === 'home' ? 460 : 90;
+    const shouldShow = isDesktopNonHome || latest > threshold;
     if (shouldShow !== showFloatingCta) {
       setShowFloatingCta(shouldShow);
     }
@@ -71,8 +124,9 @@ export default function App() {
     const [pathnamePart, searchPart] = targetPath.split('?');
     const search = searchPart ? `?${searchPart}` : '';
     window.history.pushState({}, '', targetPath);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
     setRoute(parseRoute(pathnamePart || '/', search));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenLeadModal = (prefillService?: string) => {
@@ -153,6 +207,7 @@ export default function App() {
 
         {route.page === 'service-detail' && (
           <ServicesDirectoryPage
+            key={route.slug}
             selectedSlug={route.slug}
             onNavigate={handleNavigate}
             onOpenLeadModal={handleOpenLeadModal}
@@ -161,6 +216,7 @@ export default function App() {
 
         {route.page === 'products' && (
           <ProductsPage
+            key={`products-${route.activeProductId || 'hub'}`}
             initialProductId={route.activeProductId}
             onNavigate={handleNavigate}
             onOpenLeadModal={handleOpenLeadModal}
@@ -169,6 +225,7 @@ export default function App() {
 
         {route.page === 'product-detail' && (
           <ProductsPage
+            key={`product-${route.slug}`}
             selectedSlug={route.slug}
             onNavigate={handleNavigate}
             onOpenLeadModal={handleOpenLeadModal}
@@ -177,6 +234,7 @@ export default function App() {
 
         {route.page === 'clients' && (
           <ClientsPage
+            key={`clients-${route.highlightSlug || 'all'}`}
             highlightSlug={route.highlightSlug}
             onNavigate={handleNavigate}
             onOpenLeadModal={handleOpenLeadModal}
@@ -214,31 +272,30 @@ export default function App() {
 
       <Footer onNavigate={handleNavigate} onOpenLeadModal={handleOpenLeadModal} />
 
-      {/* Video-Matched Floating Bottom Action Bar on Landing Page */}
-      {route.page === 'home' && (
-        <motion.div
-          initial={false}
-          animate={{
-            opacity: showFloatingCta ? 1 : 0,
-            y: showFloatingCta ? 0 : 28,
-            pointerEvents: showFloatingCta ? 'auto' : 'none',
-          }}
-          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30"
+      {/* Floating Bottom Lead Generation Bar on Every Page */}
+      <motion.div
+        data-floating-get-started
+        initial={false}
+        animate={{
+          opacity: showFloatingCta ? 1 : 0,
+          y: showFloatingCta ? 0 : 28,
+          pointerEvents: showFloatingCta ? 'auto' : 'none',
+        }}
+        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30"
+      >
+        <button
+          type="button"
+          onClick={() => handleOpenLeadModal(resolveRouteLeadService(route))}
+          className="inline-flex items-center gap-3 bg-[#090F2E] hover:bg-[#141F56] text-white text-xs sm:text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-2xl border border-[#24326B] cursor-pointer whitespace-nowrap"
         >
-          <button
-            type="button"
-            onClick={() => handleOpenLeadModal('Full Growth Ecosystem')}
-            className="inline-flex items-center gap-3 bg-[#090F2E] hover:bg-[#141F56] text-white text-xs sm:text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-2xl border border-[#24326B] cursor-pointer whitespace-nowrap"
-          >
-            <span className="text-slate-300 font-normal hidden sm:inline">500+ Businesses</span>
-            <span className="inline-flex items-center gap-1.5 aiplicity-btn-primary text-white px-3 py-1 rounded-xl">
-              <span>Get started for free</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
-        </motion.div>
-      )}
+          <span className="text-slate-300 font-normal hidden sm:inline">500+ Businesses</span>
+          <span className="inline-flex items-center gap-1.5 aiplicity-btn-primary text-white px-3 py-1 rounded-xl">
+            <span>Get started for free</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </button>
+      </motion.div>
 
       <GrowthAuditModal
         projection={auditProjection}
