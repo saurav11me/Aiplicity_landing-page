@@ -181,8 +181,8 @@ const PRODUCT_MENU_META: Record<
     icon: Search,
   },
   travel: {
-    title: 'Travel · Travel Super Website',
-    caption: 'Holiday packages, booking checkout & automated WhatsApp itineraries.',
+    title: 'Travel · YatraSathi SaaS',
+    caption: 'Traveller discovery + tourism SaaS for bookings, capacity, QR tickets & entry.',
     badge: 'NEW!',
     icon: Plane,
   },

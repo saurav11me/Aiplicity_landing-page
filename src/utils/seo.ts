@@ -3,6 +3,7 @@ import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 import { CRM_FAQS } from '../data/crmProductData';
 import { SCRNR_FAQS } from '../data/scrnrProductData';
 import { SEO_FAQS } from '../data/seoProductData';
+import { YATRA_FAQS } from '../data/yatraProductData';
 import { AppRoute } from './router';
 
 export interface RouteSeoMetadata {
@@ -237,6 +238,46 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: SEO_FAQS.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        };
+      }
+      if (prod?.slug === 'travel' || (route.page === 'product-detail' && route.slug === 'yatrasathi')) {
+        return {
+          title: 'YatraSathi — Travel Discovery & Tourism Business SaaS | Aiplicity',
+          description:
+            'Travel experiences, bookings and business operations—all connected. Combine YatraSathi Travel discovery with ongoing YatraSathi Business SaaS for listings, slots, counter bookings & QR entry.',
+          canonicalPath: '/products/travel',
+          keywords: [
+            'tourism business management saas',
+            'attraction ticketing and qr entry software',
+            'safari park booking management system',
+            'yatrasathi travel and business platform',
+            'experience operator booking ledger',
+          ],
+          structuredData: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: 'YatraSathi — Travel & Tourism Business SaaS Platform',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web Browser',
+              description:
+                'Dual-product travel technology platform connecting traveller experience discovery with ongoing business SaaS for slot capacity, online + counter bookings, digital tickets, staff permissions & settlement reports.',
+              url: `${SITE_ORIGIN}/products/travel`,
+              provider: BASE_ORG_SCHEMA,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: YATRA_FAQS.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question,
                 acceptedAnswer: {

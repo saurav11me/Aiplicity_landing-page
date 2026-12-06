@@ -24,6 +24,13 @@ import {
   SEO_FAQS,
   SEO_SIX_PILLARS,
 } from '../data/seoProductData';
+import {
+  YATRA_AUDIENCE_CORE,
+  YATRA_BUSINESS_FEATURES,
+  YATRA_FAQS,
+  YATRA_FUTURE_EXPANSION,
+  YATRA_TRAVELLER_FEATURES,
+} from '../data/yatraProductData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 
 test('normalizePathname cleans trailing slashes, query strings, and hashes', () => {
@@ -143,4 +150,16 @@ test('SEO Automation product page aligns billing plans, 2-credit cost, 17 capabi
     ]
   );
   assert.ok(SEO_FAQS.length >= 5);
+});
+
+test('YatraSathi Travel & Business SaaS aligns dual modules, future expansion scope, and SEO schemas', () => {
+  const yatraSeo = resolveRouteSeo({ page: 'product-detail', slug: 'travel' });
+  assert.equal(yatraSeo.canonicalPath, '/products/travel');
+  assert.ok(yatraSeo.title.includes('YatraSathi'));
+  assert.equal(yatraSeo.structuredData.length, 2);
+  assert.equal(YATRA_TRAVELLER_FEATURES.length, 6);
+  assert.equal(YATRA_BUSINESS_FEATURES.length, 8);
+  assert.equal(YATRA_AUDIENCE_CORE.length, 4);
+  assert.equal(YATRA_FUTURE_EXPANSION.length, 2);
+  assert.equal(YATRA_FAQS.length, 8);
 });

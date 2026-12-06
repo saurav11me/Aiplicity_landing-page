@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                   onClick={(e) => go(e, '/products/travel')}
                   className="hover:text-[#0066FF] transition-colors"
                 >
-                  Travel Super Website
+                  YatraSathi Travel &amp; SaaS
                 </a>
               </li>
               <li>
