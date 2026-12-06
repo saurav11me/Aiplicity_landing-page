@@ -16,6 +16,7 @@ import {
   generateChatbotReply,
   OFFICIAL_SUPPORT_EMAIL,
 } from './chatbotEngine';
+import contactHandler, { buildLeadEmailHtml, buildLeadEmailText } from '../../api/contact';
 
 test('normalizeDomainInput strips protocol, www, and path', () => {
   assert.equal(normalizeDomainInput('https://www.Aiplicity.io/pricing?ref=1'), 'aiplicity.io');
@@ -183,5 +184,80 @@ test('chatbotEngine answers service, product, and contact questions cleanly with
   const fallback = generateChatbotReply('xyz custom enterprise question');
   assert.ok(fallback.answer.includes(OFFICIAL_SUPPORT_EMAIL));
   assert.doesNotMatch(fallback.answer, /48h|48–72/i);
+});
+
+test('api/contact builds XSS-safe Resend email HTML and handles phone-only and validation requests', async () => {
+  const html = buildLeadEmailHtml({
+    referenceId: 'AIPL-R1',
+    fullName: 'Riya <script>alert(1)</script>',
+    email: 'riya@aiplicity.io',
+    phone: '+91 98765 43210',
+    companyOrWebsite: 'aiplicity.io',
+    selectedService: 'Website Development',
+    timeline: 'Flexible',
+    projectNotes: 'Need <b>custom</b> build',
+    sourcePage: '/contact',
+    submittedAtIso: '2026-12-06T00:00:00.000Z',
+  });
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(html, /AIPL-R1/);
+
+  const text = buildLeadEmailText({
+    referenceId: 'AIPL-R1',
+    fullName: 'Riya',
+    email: '',
+    phone: '+91 9876543210',
+    companyOrWebsite: '',
+    selectedService: 'Scrnr',
+    timeline: '',
+    projectNotes: 'Need campus drive demo',
+    sourcePage: '/products/scrnr',
+    submittedAtIso: '2026-12-06T00:00:00.000Z',
+  });
+  assert.match(text, /Phone \/ WhatsApp: \+91 9876543210/);
+
+  let statusCode = 0;
+  let jsonBody: any = null;
+  const mockRes = {
+    setHeader() {},
+    status(code: number) {
+      statusCode = code;
+      return {
+        json(data: unknown) {
+          jsonBody = data;
+          return data;
+        },
+        end() {},
+      };
+    },
+  };
+
+  await contactHandler(
+    {
+      method: 'POST',
+      body: {
+        fullName: 'Test Phone Lead',
+        contact: '+91 9876543210',
+        selectedService: 'EduVerb',
+        projectNotes: 'Phone only assessment inquiry',
+        sourcePage: '/products/eduverb',
+      },
+    },
+    mockRes
+  );
+  assert.equal(statusCode, 200);
+  assert.equal(jsonBody.ok, true);
+  assert.match(jsonBody.referenceId, /^AIPL-/);
+
+  await contactHandler(
+    {
+      method: 'POST',
+      body: { fullName: 'A', email: 'bad', projectNotes: 'hi' },
+    },
+    mockRes
+  );
+  assert.equal(statusCode, 400);
+  assert.equal(jsonBody.ok, false);
 });
 
