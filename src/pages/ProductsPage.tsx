@@ -23,6 +23,8 @@ import { SeoProductPage } from '../components/SeoProductPage';
 import { SeoHeroDashboardVisual } from '../components/SeoWorkspacePreview';
 import { YatraProductPage } from '../components/YatraProductPage';
 import { YatraHeroDualPreview } from '../components/YatraWorkspacePreview';
+import { EduProductPage } from '../components/EduProductPage';
+import { EduHeroClassroomVisual } from '../components/EduWorkspacePreview';
 import {
   GlossyGlobeAdsIcon,
   GlossyGrowthOrbIcon,
@@ -187,6 +189,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 onExploreClick={() => onNavigate(buildProductDetailPath('travel'))}
               />
             </div>
+          ) : product.id === 'eduverb' && showPageLink ? (
+            <div className="space-y-4">
+              <EduHeroClassroomVisual
+                onExploreClick={() => onNavigate(buildProductDetailPath('eduverb'))}
+              />
+            </div>
           ) : (
             <div
               className={`h-full rounded-3xl ${product.panelBg} border border-black/5 p-6 sm:p-8 flex flex-col justify-between`}
@@ -235,6 +243,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
   if (selectedSlug === 'travel' || selectedSlug === 'yatrasathi') {
     return <YatraProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
+  }
+
+  if (selectedSlug === 'eduverb') {
+    return <EduProductPage onNavigate={onNavigate} onOpenLeadModal={onOpenLeadModal} />;
   }
 
   if (selectedSlug) {

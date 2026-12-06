@@ -187,8 +187,8 @@ const PRODUCT_MENU_META: Record<
     icon: Plane,
   },
   eduverb: {
-    title: 'EduVerb · Coding for Kids',
-    caption: 'Interactive educational website teaching coding & projects for kids.',
+    title: 'EduVerb · 1:1 Coding for Kids',
+    caption: 'Live 1:1 classes across 13 programmes, 5 pathways & every-10-session PTMs.',
     badge: 'KIDS',
     icon: GraduationCap,
   },

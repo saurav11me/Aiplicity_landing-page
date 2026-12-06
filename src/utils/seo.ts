@@ -4,6 +4,7 @@ import { CRM_FAQS } from '../data/crmProductData';
 import { SCRNR_FAQS } from '../data/scrnrProductData';
 import { SEO_FAQS } from '../data/seoProductData';
 import { YATRA_FAQS } from '../data/yatraProductData';
+import { EDUVERB_FAQS } from '../data/eduverbProductData';
 import { AppRoute } from './router';
 
 export interface RouteSeoMetadata {
@@ -278,6 +279,46 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: YATRA_FAQS.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        };
+      }
+      if (prod?.slug === 'eduverb') {
+        return {
+          title: 'EduVerb — Personalised Live 1:1 Coding Classes for Kids | Aiplicity',
+          description:
+            'Raising Thinkers. Building Creators. Live 1:1 kids coding across 13 programmes & 5 pathways using Think -> Design -> Code -> Debug -> Build, with parent-teacher reviews every 10 sessions.',
+          canonicalPath: '/products/eduverb',
+          keywords: [
+            '1 on 1 coding classes for kids',
+            'eduverb coding pathway finder',
+            'scratch python java web coding kids',
+            'live coding mentorship india',
+            'ai agent development course kids',
+          ],
+          structuredData: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'EducationalApplication',
+              name: 'EduVerb — Personalised 1:1 Kids Coding & Technology Education',
+              applicationCategory: 'EducationalApplication',
+              operatingSystem: 'Web Browser',
+              description:
+                'Live 1:1 kids coding mentorship covering 13 coding programmes across 5 learning pathways, PDF study material, GitHub portfolios on applicable tracks, certificates & parent meetings every 10 sessions.',
+              url: `${SITE_ORIGIN}/products/eduverb`,
+              provider: BASE_ORG_SCHEMA,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: EDUVERB_FAQS.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question,
                 acceptedAnswer: {

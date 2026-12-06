@@ -31,6 +31,13 @@ import {
   YATRA_FUTURE_EXPANSION,
   YATRA_TRAVELLER_FEATURES,
 } from '../data/yatraProductData';
+import {
+  EDUVERB_FAQS,
+  EDUVERB_INCLUSIONS,
+  EDUVERB_PATHWAYS,
+  EDUVERB_PROGRAMMES,
+  EDUVERB_SHOWCASE_PROJECTS,
+} from '../data/eduverbProductData';
 import { SERVICE_SEO_PROFILES } from '../data/serviceSeoData';
 
 test('normalizePathname cleans trailing slashes, query strings, and hashes', () => {
@@ -162,4 +169,17 @@ test('YatraSathi Travel & Business SaaS aligns dual modules, future expansion sc
   assert.equal(YATRA_AUDIENCE_CORE.length, 4);
   assert.equal(YATRA_FUTURE_EXPANSION.length, 2);
   assert.equal(YATRA_FAQS.length, 8);
+});
+
+test('EduVerb product page aligns 13 programmes, 4 proposed tracks, 5 pathways, 8 showcases, and SEO schemas', () => {
+  const eduSeo = resolveRouteSeo({ page: 'product-detail', slug: 'eduverb' });
+  assert.equal(eduSeo.canonicalPath, '/products/eduverb');
+  assert.ok(eduSeo.title.includes('EduVerb'));
+  assert.equal(eduSeo.structuredData.length, 2);
+  assert.equal(EDUVERB_PROGRAMMES.length, 13);
+  assert.equal(EDUVERB_PROGRAMMES.filter((p) => p.provisional).length, 4);
+  assert.equal(EDUVERB_PATHWAYS.length, 5);
+  assert.equal(EDUVERB_INCLUSIONS.length, 8);
+  assert.equal(EDUVERB_SHOWCASE_PROJECTS.length, 8);
+  assert.equal(EDUVERB_FAQS.length, 5);
 });
