@@ -1,15 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  BarChart3,
   Bot,
   Briefcase,
-  Building2,
   Check,
   ChevronDown,
   ClipboardCheck,
   Code2,
-  Compass,
   Database,
   Globe,
   GraduationCap,
@@ -17,21 +14,16 @@ import {
   Megaphone,
   Menu,
   Plane,
-  QrCode,
   Search,
   Smartphone,
-  Sparkles,
-  Star,
   TrendingUp,
-  Truck,
   Users,
   Video,
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { AppRoute, buildClientPath, buildProductDetailPath, buildServicePath } from '../utils/router';
+import { AppRoute, buildProductDetailPath, buildServicePath } from '../utils/router';
 import {
-  CLIENT_PORTFOLIO,
   DIGITAL_PRODUCTS,
   DigitalProductItem,
   SERVICE_DIVISIONS,
@@ -42,7 +34,6 @@ import {
   GlossyCodeTerminalIcon,
   GlossyRocketEngineIcon,
 } from './Brand3DIcons';
-import { IndianAvatarId, IndianFounderAvatar } from './IndianAvatars';
 
 interface NavbarProps {
   currentRoute: AppRoute;
@@ -114,7 +105,7 @@ const DIVISION_META: Record<
   },
 };
 
-type MegaMenuKind = 'services' | 'products' | 'clients';
+type MegaMenuKind = 'services' | 'products';
 
 interface MegaMenuListItem {
   id: string;
@@ -124,35 +115,6 @@ interface MegaMenuListItem {
   href: string;
   icon: React.FC<{ className?: string }>;
 }
-
-const CLIENT_MENU_ICONS: Record<string, React.FC<{ className?: string }>> = {
-  eduverb: GraduationCap,
-  yeda: Building2,
-  advanto: Sparkles,
-  saitechflow: BarChart3,
-  smartoqr: QrCode,
-  beautify: Sparkles,
-  yatrasathi: Compass,
-  'enrc-packers': Truck,
-};
-
-const HAPPY_CLIENT_FACES: {
-  id: IndianAvatarId;
-  name: string;
-  sizeClass: string;
-  ringClass: string;
-}[] = [
-  { id: 'vikram', name: 'Vikramaditya Nair', sizeClass: 'w-10 h-10 z-0', ringClass: 'border-[#1A2B6D]' },
-  { id: 'priya', name: 'Dr. Priya Menon', sizeClass: 'w-11 h-11 z-10', ringClass: 'border-[#1A2B6D]' },
-  {
-    id: 'ananya',
-    name: 'Ananya Deshmukh',
-    sizeClass: 'w-14 h-14 z-20 shadow-[0_12px_28px_rgba(56,189,248,0.38)]',
-    ringClass: 'border-[#38BDF8]',
-  },
-  { id: 'rohan', name: 'Rohan Kulkarni', sizeClass: 'w-11 h-11 z-10', ringClass: 'border-[#1A2B6D]' },
-  { id: 'siddharth', name: 'Siddharth Verma', sizeClass: 'w-10 h-10 z-0', ringClass: 'border-[#1A2B6D]' },
-];
 
 const PRODUCT_MENU_META: Record<
   DigitalProductItem['id'],
@@ -203,7 +165,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const servicesTriggerRef = useRef<HTMLDivElement>(null);
   const productsTriggerRef = useRef<HTMLDivElement>(null);
-  const clientsTriggerRef = useRef<HTMLDivElement>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -237,7 +198,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       if (
         !servicesTriggerRef.current?.contains(target) &&
         !productsTriggerRef.current?.contains(target) &&
-        !clientsTriggerRef.current?.contains(target) &&
         !megaMenuRef.current?.contains(target)
       ) {
         setActiveMenu(null);
@@ -294,44 +254,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   });
 
-  const featuredClientMenuItems: MegaMenuListItem[] = CLIENT_PORTFOLIO.filter(
-    (client) => client.featuredInMenu
-  )
-    .slice(0, 7)
-    .map((client) => ({
-      id: client.id,
-      title: client.name,
-      caption: `${client.domainLabel} · ${client.industry}`,
-      badge: client.liveUrl ? 'LIVE' : undefined,
-      href: buildClientPath(client.slug),
-      icon: CLIENT_MENU_ICONS[client.id] || Globe,
-    }));
-
-  const clientMenuItems: MegaMenuListItem[] = [
-    ...featuredClientMenuItems,
-    {
-      id: 'clients-500-plus',
-      title: '500+ Websites Delivered & More',
-      caption: 'Full portfolio across EdTech, SaaS, B2B, D2C & healthcare.',
-      badge: '500+',
-      href: '/clients',
-      icon: Layers,
-    },
-  ];
-
   const currentItems =
-    activeMenu === 'products'
-      ? productMenuItems
-      : activeMenu === 'clients'
-        ? clientMenuItems
-        : serviceMenuItems;
+    activeMenu === 'products' ? productMenuItems : serviceMenuItems;
 
   const currentFooterLink =
     activeMenu === 'products'
       ? { label: 'List all 5 products', href: '/products' }
-      : activeMenu === 'clients'
-        ? { label: 'Explore 500+ delivered websites & live previews', href: '/clients' }
-        : { label: 'List all 10 services', href: '/services' };
+      : { label: 'List all 10 services', href: '/services' };
 
   const dropdownTriggers: {
     id: MegaMenuKind;
@@ -341,7 +270,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   }[] = [
     { id: 'services', label: 'Services', isActive: isServicesActive, ref: servicesTriggerRef },
     { id: 'products', label: 'Products', isActive: isProductsActive, ref: productsTriggerRef },
-    { id: 'clients', label: 'Our Clients', isActive: isClientsActive, ref: clientsTriggerRef },
   ];
 
   return (
@@ -415,6 +343,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             );
           })}
+          <a
+            href="/clients"
+            onClick={(e) => handleLinkClick(e, '/clients')}
+            className={`transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+              isClientsActive
+                ? 'border-[#0066FF] text-[#090F2E] font-semibold'
+                : 'border-transparent text-slate-700 hover:text-[#090F2E]'
+            }`}
+          >
+            Our Clients
+          </a>
           <a
             href="/about"
             onClick={(e) => handleLinkClick(e, '/about')}
@@ -499,19 +438,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                             key={item.id}
                             href={item.href}
                             onClick={(e) => handleLinkClick(e, item.href)}
-                            className={`group flex items-start gap-3.5 rounded-2xl p-2.5 -mx-2.5 transition-colors duration-150 ${
-                              item.id === 'clients-500-plus'
-                                ? 'bg-[#F4F7FF] border border-[#D8E3FA] hover:bg-[#EAF1FF]'
-                                : 'hover:bg-[#F4F7FF]'
-                            }`}
+                            className="group flex items-start gap-3.5 rounded-2xl p-2.5 -mx-2.5 transition-colors duration-150 hover:bg-[#F4F7FF]"
                           >
-                            <div
-                              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors mt-0.5 ${
-                                item.id === 'clients-500-plus'
-                                  ? 'bg-[#090F2E] border border-[#090F2E] text-white group-hover:bg-[#0066FF] group-hover:border-[#0066FF]'
-                                  : 'bg-[#F4F7FF] border border-[#E4ECFA] text-[#090F2E] group-hover:bg-white group-hover:border-[#C7DCFF] group-hover:text-[#0066FF]'
-                              }`}
-                            >
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors mt-0.5 bg-[#F4F7FF] border border-[#E4ECFA] text-[#090F2E] group-hover:bg-white group-hover:border-[#C7DCFF] group-hover:text-[#0066FF]">
                               <Icon className="w-[18px] h-[18px] stroke-[1.85]" />
                             </div>
                             <div className="min-w-0">
@@ -577,7 +506,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </a>
                         </div>
                       </div>
-                    ) : activeMenu === 'products' ? (
+                    ) : (
                       <div className="h-full rounded-[24px] bg-gradient-to-br from-[#EEF5FF] via-[#F4F0FF] to-[#FFF4EC] border border-[#D8E3FA] p-5 flex flex-col justify-between">
                         {/* Mini White SaaS Product Stack Preview */}
                         <div className="rounded-2xl bg-white border border-[#DCE5FA]/90 shadow-[0_14px_34px_-14px_rgba(9,15,46,0.14)] p-4">
@@ -641,70 +570,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <span>Book Product Demo</span>
                             <ArrowRight className="w-4 h-4" />
                           </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="relative overflow-hidden h-full rounded-[24px] bg-gradient-to-br from-[#090F2E] via-[#121F58] to-[#231955] text-white border border-[#243478] p-6 flex flex-col justify-between shadow-[0_24px_56px_-18px_rgba(9,15,46,0.55)]">
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-36 rounded-full bg-gradient-to-r from-[#0066FF]/35 via-[#7C3AED]/35 to-[#FF6B2C]/25 blur-3xl"
-                        />
-
-                        <div className="relative text-center">
-                          {/* Smiling Client Founder Avatar Cluster */}
-                          <div className="flex items-center justify-center -space-x-2.5 pt-1">
-                            {HAPPY_CLIENT_FACES.map((face) => (
-                              <div
-                                key={face.id}
-                                className={`relative ${face.sizeClass} rounded-2xl overflow-hidden border-2 ${face.ringClass} bg-white shrink-0 shadow-lg`}
-                              >
-                                <IndianFounderAvatar
-                                  avatarId={face.id}
-                                  name={face.name}
-                                  className="w-full h-full"
-                                />
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* 5-Star Happy Client Rating Pill */}
-                          <div className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1">
-                            <span className="inline-flex items-center gap-0.5 text-[#FBBF24]">
-                              {[0, 1, 2, 3, 4].map((idx) => (
-                                <Star key={idx} className="w-3 h-3 fill-[#FBBF24] text-[#FBBF24]" />
-                              ))}
-                            </span>
-                            <span className="text-[11px] font-bold font-mono-nums text-white">
-                              4.98 / 5
-                            </span>
-                            <span className="text-[11px] text-blue-200/90">· 500+ Delivered</span>
-                          </div>
-
-                          <div className="mt-3.5 font-display text-lg font-extrabold text-white leading-snug">
-                            Loved by founders across India
-                          </div>
-
-                          {/* Frosted Client Quote Bubble */}
-                          <div className="mt-3 rounded-2xl bg-white/[0.08] border border-white/12 p-3.5 text-left">
-                            <p className="text-[12px] text-slate-200 leading-relaxed">
-                              &ldquo;Rebuilt our platform in 3 weeks and automated our SEO &amp; CRM
-                              workflow end-to-end.&rdquo;
-                            </p>
-                            <div className="mt-2 text-[11px] font-semibold text-[#7DD3FC]">
-                              — Rohan Kulkarni · Co-Founder, VeloStack
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="relative mt-4">
-                          <a
-                            href="/clients"
-                            onClick={(e) => handleLinkClick(e, '/clients')}
-                            className="inline-flex items-center justify-center gap-2 w-full aiplicity-btn-primary text-white text-sm font-bold px-5 py-3 rounded-xl transition-transform hover:scale-[1.01]"
-                          >
-                            <span>Explore 500+ Client Work</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </a>
                         </div>
                       </div>
                     )}

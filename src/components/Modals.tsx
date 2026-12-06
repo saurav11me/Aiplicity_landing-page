@@ -6,6 +6,11 @@ import {
   LeadFormErrors,
   validateLeadForm,
 } from '../utils/growthEngine';
+import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
 
 interface GrowthAuditModalProps {
   projection: GrowthProjection | null;
@@ -156,6 +161,8 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
   const [website, setWebsite] = useState(initialDomain);
   const [serviceFocus, setServiceFocus] = useState(initialService);
   const [errors, setErrors] = useState<LeadFormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -175,7 +182,7 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
     return () => window.removeEventListener('keydown', handleEsc);
   }, [isOpen, onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = validateLeadForm({
       fullName,
@@ -188,7 +195,21 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const res = await submitContactInquiry({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        companyOrWebsite: website.trim(),
+        selectedService: serviceFocus,
+        projectNotes: `Modal onboarding lead for ${website.trim()} (${serviceFocus})`,
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
+      });
+      setSubmittedRef(res.referenceId);
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -341,9 +362,10 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white font-semibold text-sm px-5 py-3.5 rounded-xl transition-all cursor-pointer"
+                    disabled={submitting}
+                    className="w-full inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white font-semibold text-sm px-5 py-3.5 rounded-xl transition-all cursor-pointer disabled:opacity-60"
                   >
-                    <span>Book my 48h onboarding</span>
+                    <span>{submitting ? 'Submitting...' : 'Book my 48h onboarding'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
@@ -353,22 +375,44 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
                 <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
+                {submittedRef && (
+                  <div className="inline-block font-mono text-[11px] font-bold text-[#0066FF] bg-[#EEF5FF] px-3 py-1 rounded-full">
+                    Reference: {submittedRef}
+                  </div>
+                )}
                 <h3 id="lead-modal-title" className="text-2xl font-extrabold text-[#090F2E]">
                   Roadmap request confirmed
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Thanks, <span className="font-semibold text-[#090F2E]">{fullName}</span>. Our
                   Aiplicity onboarding team has queued a custom growth &amp; engineering plan for{' '}
-                  <span className="font-semibold text-[#090F2E]">{website}</span> and sent next
-                  steps to <span className="font-semibold text-[#090F2E]">{email}</span>.
+                  <span className="font-semibold text-[#090F2E]">{website}</span> and prepared next
+                  steps for <span className="font-semibold text-[#090F2E]">{email}</span>.
                 </p>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="mt-2 inline-flex items-center justify-center bg-[#090F2E] hover:bg-[#1E1E28] text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer"
-                >
-                  Done
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                  <a
+                    href={buildMailtoInquiryUrl(
+                      {
+                        fullName,
+                        email,
+                        companyOrWebsite: website,
+                        selectedService: serviceFocus,
+                        projectNotes: `Modal onboarding lead for ${website} (${serviceFocus})`,
+                      } as ContactSubmissionPayload,
+                      submittedRef || 'AIPL-MODAL'
+                    )}
+                    className="inline-flex items-center justify-center bg-[#F4F7FF] border border-[#DCE5FA] hover:bg-white text-[#090F2E] text-xs font-bold px-4 py-2.5 rounded-xl"
+                  >
+                    Email Brief Directly →
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex items-center justify-center bg-[#090F2E] hover:bg-[#1E1E28] text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-xl transition-colors cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>

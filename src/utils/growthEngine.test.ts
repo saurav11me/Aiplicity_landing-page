@@ -7,6 +7,10 @@ import {
   calculatePricing,
   validateLeadForm,
 } from './growthEngine';
+import {
+  buildInquiryBriefText,
+  buildMailtoInquiryUrl,
+} from './contactSubmit';
 
 test('normalizeDomainInput strips protocol, www, and path', () => {
   assert.equal(normalizeDomainInput('https://www.Aiplicity.io/pricing?ref=1'), 'aiplicity.io');
@@ -131,5 +135,31 @@ test('validateContactForm validates required fields and phone format cleanly', (
   });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
+});
+
+test('contactSubmit builds formatted inquiry brief and mailto URL to enquire@aiplicity.io', () => {
+  const payload = {
+    fullName: 'Aarav Mehta',
+    email: 'aarav@acme.io',
+    phone: '+91 98765 43210',
+    companyOrWebsite: 'https://acme.io',
+    selectedService: 'Website Development',
+    timeline: 'Launch Within 2 Weeks',
+    projectNotes: 'Need custom React frontend and CRM workflow integration.',
+    sourcePage: '/solutions',
+  };
+
+  const brief = buildInquiryBriefText(payload, 'AIPL-TEST1');
+  assert.match(brief, /^Aiplicity Consultation Brief \(AIPL-TEST1\)/);
+  assert.match(brief, /Name: Aarav Mehta/);
+  assert.match(brief, /Service \/ Product Focus: Website Development/);
+  assert.match(brief, /Source Page: \/solutions/);
+  assert.match(brief, /Need custom React frontend and CRM workflow integration\./);
+
+  const mailtoUrl = buildMailtoInquiryUrl(payload, 'AIPL-TEST1');
+  assert.ok(mailtoUrl.startsWith('mailto:enquire@aiplicity.io?subject='));
+  assert.ok(mailtoUrl.includes(encodeURIComponent('[AIPL-TEST1] Consultation Inquiry')));
+  assert.ok(mailtoUrl.includes(encodeURIComponent('Aarav Mehta')));
+  assert.ok(mailtoUrl.includes('&body='));
 });
 
