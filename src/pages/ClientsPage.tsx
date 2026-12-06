@@ -568,7 +568,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                       <span className="truncate">yourbrand.com</span>
                     </span>
                     <span className="text-[10px] font-bold text-[#7C3AED] shrink-0">
-                      48h Kickoff
+                      Flexible Kickoff
                     </span>
                   </div>
 

@@ -1053,7 +1053,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
         <ServiceEnquiryForm
           defaultServiceTitle={directoryDefaultService}
           heading="Need help scoping the right combination of services?"
-          subheading="Pick a division or custom bundle and get a transparent technical roadmap, timeline & budget proposal within 4 business hours."
+          subheading="Pick a division or custom bundle and get a transparent technical roadmap, timeline & budget proposal from our senior team."
           onNavigate={onNavigate}
         />
 

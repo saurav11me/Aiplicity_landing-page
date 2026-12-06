@@ -31,6 +31,12 @@ import {
 } from '../data/yatraProductData';
 import { buildProductDetailPath } from '../utils/router';
 import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  splitEmailOrPhone,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
+import {
   GlossyAnalyticsPulseIcon,
   GlossyCodeTerminalIcon,
   GlossyGlobeAdsIcon,
@@ -86,8 +92,11 @@ export const YatraProductPage: React.FC<YatraProductPageProps> = ({
   const [city, setCity] = useState('');
   const [emailOrPhone, setEmailOrPhone] = useState('');
   const [venueCount, setVenueCount] = useState('1 venue');
+  const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
+  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<ContactSubmissionPayload | null>(null);
 
   const otherProducts = DIGITAL_PRODUCTS.filter((p) => p.id !== 'travel');
 
@@ -98,17 +107,38 @@ export const YatraProductPage: React.FC<YatraProductPageProps> = ({
     }
   };
 
-  const handleDemoSubmit = (e: React.FormEvent) => {
+  const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactName.trim() || !businessName.trim() || !city.trim() || !emailOrPhone.trim()) {
+    if (contactName.trim().length < 2 || !businessName.trim() || !city.trim()) {
       setFormError('Please enter your name, business name, city, and work email/phone.');
       return;
     }
+    const { email, phone } = splitEmailOrPhone(emailOrPhone);
+    const digits = (phone || '').replace(/\D/g, '').length;
+    if (!email && digits < 7) {
+      setFormError('Please enter a valid work email address or mobile number.');
+      return;
+    }
     setFormError('');
-    setFormSubmitted(true);
-    onOpenLeadModal(
-      `YatraSathi Business Demo (${businessType} · ${venueCount} · ${city.trim()}) - ${businessName.trim()}`
-    );
+    setFormSubmitting(true);
+    const payload: ContactSubmissionPayload = {
+      fullName: contactName.trim(),
+      email,
+      phone,
+      contact: emailOrPhone.trim(),
+      companyOrWebsite: businessName.trim(),
+      selectedService: 'YatraSathi Travel & Business SaaS (Digital Product)',
+      projectNotes: `YatraSathi Business Demo | Category: ${businessType} | Venues: ${venueCount} | City: ${city.trim()}`,
+      sourcePage: '/products/travel',
+    };
+    try {
+      const res = await submitContactInquiry(payload);
+      setSubmittedPayload(payload);
+      setSubmittedRef(res.referenceId);
+      setFormSubmitted(true);
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   return (
@@ -683,21 +713,41 @@ export const YatraProductPage: React.FC<YatraProductPageProps> = ({
                 </p>
 
                 {formSubmitted ? (
-                  <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2">
+                  <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
                     <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
+                    {submittedRef && (
+                      <div className="inline-block font-mono text-[11px] font-bold text-[#0066FF] bg-white px-3 py-1 rounded-full border border-[#DCE5FA]">
+                        Reference: {submittedRef}
+                      </div>
+                    )}
                     <div className="text-base font-extrabold text-[#090F2E]">
-                      Business Demo Request Captured
+                      Business Demo Request Received
                     </div>
                     <p className="text-xs text-slate-600">
-                      We have prefilled the consultation modal for <strong>{businessName}</strong> ({venueCount} in {city}).
+                      Thank you, <strong>{contactName}</strong>! Your YatraSathi demo brief for{' '}
+                      <strong>{businessName}</strong> ({venueCount} in {city}) has been sent to
+                      enquire@aiplicity.io.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setFormSubmitted(false)}
-                      className="mt-2 text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
-                    >
-                      Submit another venue
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                      {submittedPayload && (
+                        <a
+                          href={buildMailtoInquiryUrl(submittedPayload, submittedRef || 'AIPL-YATRA')}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#DCE5FA] px-3.5 py-2 text-xs font-bold text-[#0066FF]"
+                        >
+                          Email Brief Directly
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormSubmitted(false);
+                          setSubmittedRef('');
+                        }}
+                        className="text-xs font-bold text-[#090F2E] hover:underline cursor-pointer"
+                      >
+                        Submit another venue
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleDemoSubmit} className="mt-5 space-y-4">
@@ -794,9 +844,10 @@ export const YatraProductPage: React.FC<YatraProductPageProps> = ({
 
                     <button
                       type="submit"
-                      className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                      disabled={formSubmitting}
+                      className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                     >
-                      <span>Request a Demo</span>
+                      <span>{formSubmitting ? 'Submitting Demo Request...' : 'Request a Demo'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 

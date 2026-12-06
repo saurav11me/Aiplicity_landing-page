@@ -241,7 +241,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span aria-hidden="true">·</span>
             <span>100% Code &amp; IP Ownership</span>
             <span aria-hidden="true">·</span>
-            <span>48–72h Dedicated Onboarding</span>
+            <span>Flexible Kickoff &amp; Onboarding</span>
           </div>
         </motion.div>
 

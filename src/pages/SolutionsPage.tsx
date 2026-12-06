@@ -415,8 +415,8 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                 Need a custom technology + growth plan?
               </h3>
               <p className="text-sm text-slate-300 mt-0.5">
-                Get a tailored 90-day engineering, automation &amp; marketing roadmap
-                within 48 hours.
+                Get a tailored engineering, automation &amp; marketing roadmap
+                built around your schedule.
               </p>
             </div>
           </div>
@@ -448,7 +448,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
                 Pick the track, service division, or proprietary platform you want
                 to discuss—you&apos;ll get an instant reference ID and follow-up
-                within 48 hours.
+                tailored to your schedule.
               </p>
             </div>
 
@@ -491,7 +491,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               sourcePage="Solutions Page (/solutions)"
               badgeText="Solutions Desk · Direct Engineering Brief"
               heading="Request Your Solution & Growth Plan"
-              subheading="Share your scope below—we verify your brief and respond via email or WhatsApp within 48 hours."
+              subheading="Share your scope below—we verify your brief and follow up via email or WhatsApp."
               onExploreServices={() => onNavigate('/services')}
             />
           </div>

@@ -10,6 +10,11 @@ import {
 } from 'lucide-react';
 import { DIGITAL_PRODUCTS, SERVICE_DIVISIONS } from '../data/aiplicityData';
 import { ContactFormErrors, validateContactForm } from '../utils/growthEngine';
+import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
 
 interface ServiceEnquiryFormProps {
   defaultServiceTitle: string;
@@ -20,8 +25,8 @@ interface ServiceEnquiryFormProps {
 }
 
 const TIMELINE_OPTIONS = [
-  'Immediate (Kickoff within 48–72 hours)',
-  'This Month (2–4 weeks delivery window)',
+  'Immediate Priority',
+  'This Month (2–4 weeks target)',
   'Planning Stage (Architecture & Budget Quote)',
 ];
 
@@ -40,11 +45,14 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
   const [timeline, setTimeline] = useState(TIMELINE_OPTIONS[0]);
   const [projectNotes, setProjectNotes] = useState('');
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<ContactSubmissionPayload | null>(null);
 
   useEffect(() => {
     setSelectedService(defaultServiceTitle);
-    setSubmitted(false);
+    setSubmittedRef('');
+    setSubmittedPayload(null);
     setErrors({});
   }, [defaultServiceTitle]);
 
@@ -54,7 +62,7 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
     'Complete Custom Web + AI + Growth Bundle',
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const res = validateContactForm({
       fullName,
@@ -71,7 +79,24 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
     }
 
     setErrors({});
-    setSubmitted(true);
+    setSubmitting(true);
+    const payload: ContactSubmissionPayload = {
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim() || undefined,
+      companyOrWebsite: companyOrWebsite.trim() || undefined,
+      selectedService,
+      timeline,
+      projectNotes: projectNotes.trim(),
+      sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/services',
+    };
+    try {
+      const result = await submitContactInquiry(payload);
+      setSubmittedPayload(payload);
+      setSubmittedRef(result.referenceId);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -105,7 +130,7 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
             {[
               {
                 Icon: Clock,
-                title: 'Fast Response Within 4 Business Hours',
+                title: 'Fast Response & Direct Review',
                 sub: 'Direct engineering scope review — zero generic sales pitches.',
               },
               {
@@ -146,7 +171,7 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
         {/* Right High-Converting Validated Lead Form */}
         <div className="lg:col-span-7">
           <div className="rounded-3xl bg-white text-[#090F2E] p-6 sm:p-8 shadow-2xl border border-white/80">
-            {!submitted ? (
+            {!submittedRef ? (
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -298,14 +323,17 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white text-sm sm:text-base font-bold px-6 py-4 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20"
+                  disabled={submitting}
+                  className="w-full inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white text-sm sm:text-base font-bold px-6 py-4 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20 disabled:opacity-60"
                 >
-                  <span>Get Free Audit &amp; Custom Proposal</span>
+                  <span>
+                    {submitting ? 'Submitting Enquiry...' : 'Get Free Audit & Custom Proposal'}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <p className="text-[11px] text-center text-slate-500">
-                  Zero spam. Your inquiry is routed directly to our Pune project architects (48–72h launch kickoff).
+                  Zero spam. Your inquiry is routed directly to our Pune project architects (enquire@aiplicity.io).
                 </p>
               </form>
             ) : (
@@ -313,6 +341,9 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
+                <span className="inline-block font-mono text-xs font-bold text-[#0066FF] bg-[#EEF5FF] px-3 py-1 rounded-full">
+                  Reference: {submittedRef}
+                </span>
                 <h3 className="text-2xl font-extrabold text-[#090F2E]">
                   Enquiry Logged for {selectedService}
                 </h3>
@@ -320,15 +351,24 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
                   Thank you, <strong className="text-[#090F2E]">{fullName}</strong>! Our senior
                   team will review your brief for{' '}
                   <strong className="text-[#090F2E]">{companyOrWebsite || 'your business'}</strong>{' '}
-                  and reply to <strong className="text-[#0066FF]">{email}</strong> within 4 business
-                  hours.
+                  and reply to <strong className="text-[#0066FF]">{email}</strong>.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  {submittedPayload && (
+                    <a
+                      href={buildMailtoInquiryUrl(submittedPayload, submittedRef)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#EEF5FF] border border-[#DCE5FA] text-[#0066FF] text-xs sm:text-sm font-bold px-4 py-2.5"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Email Brief Directly</span>
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
-                      setSubmitted(false);
+                      setSubmittedRef('');
+                      setSubmittedPayload(null);
                       setProjectNotes('');
                     }}
                     className="inline-flex items-center gap-2 rounded-xl bg-[#090F2E] text-white text-xs sm:text-sm font-bold px-4 py-2.5 cursor-pointer"

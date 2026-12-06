@@ -423,7 +423,7 @@ export const INDUSTRY_CASES: IndustryCase[] = [
     summary:
       'Scale delivery capacity with dedicated web/app engineering partners, unified client reporting portals, ReachIt outbound workflows, and automated onboarding.',
     deliveryFocus: 'Client Portals · Outbound Systems · Dedicated Dev',
-    typicalTimeline: '48–72h Kickoff',
+    typicalTimeline: 'Flexible Kickoff',
     solutions: [
       {
         title: 'Custom Client Portal & Project Hub',
@@ -604,13 +604,13 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     stepNumber: '08',
     shortTitle: 'Launch Ops',
-    title: '48–72h Kickoff & Dedicated Support',
+    title: 'Flexible Kickoff & Dedicated Support',
     description:
       'Dedicated in-house engineers, designers, and marketers onboarding your entire digital ecosystem smoothly.',
     panelBg: 'bg-[#DCFCE7]',
     accentBg: 'bg-[#15803D]',
-    highlightMetric: '48–72h',
-    highlightLabel: 'Dedicated Onboarding Window',
+    highlightMetric: 'Flexible',
+    highlightLabel: 'Dedicated Onboarding Support',
     capabilities: ['Direct Slack & WhatsApp Pod', 'Encrypted Cloud Deployment', 'Ongoing Maintenance & SLA'],
   },
 ];
@@ -665,7 +665,7 @@ export const PRICING_TIERS: PricingTier[] = [
       'Unified CRM & Lead Routing',
       'Instagram DM & Comment Automation',
       'Google Ads & Zapier Integration',
-      '48–72h Guided Onboarding',
+      'Flexible Guided Onboarding',
     ],
   },
   {
@@ -816,7 +816,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     accentColor: '#E11D48',
     outcomeMetric: '34+ hrs/wk',
     outcomeLabel: 'Manual Effort Eliminated',
-    deliveryWindow: '48–72 Hours',
+    deliveryWindow: 'Flexible Launch',
     deliverables: [
       'Complete Business Process Automation',
       'WhatsApp Business Automation',
@@ -953,7 +953,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     accentColor: '#0F766E',
     outcomeMetric: '+180%',
     outcomeLabel: 'Reach & Engagement Lift',
-    deliveryWindow: '72 Hours Active',
+    deliveryWindow: 'Flexible Activation',
     deliverables: [
       'Instagram Followers Growth',
       'Instagram Views & Reach',
@@ -986,7 +986,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     accentColor: '#4338CA',
     outcomeMetric: '90-Day',
     outcomeLabel: 'Execution-Ready Blueprint',
-    deliveryWindow: '48h Kickoff Call',
+    deliveryWindow: 'Flexible Kickoff',
     deliverables: [
       'Startup Consultation',
       'Business Development Strategy',

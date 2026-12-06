@@ -2,6 +2,7 @@ interface ContactPayload {
   fullName?: string;
   email?: string;
   phone?: string;
+  contact?: string;
   companyOrWebsite?: string;
   selectedService?: string;
   timeline?: string;
@@ -42,18 +43,27 @@ export default async function handler(req: any, res: any) {
   }
 
   const fullName = sanitizeText(body.fullName, 120);
-  const email = sanitizeText(body.email, 160);
-  const phone = sanitizeText(body.phone, 40);
+  const rawContact = sanitizeText(body.contact, 160);
+  const emailInput = sanitizeText(body.email, 160);
+  const email = EMAIL_RE.test(emailInput)
+    ? emailInput
+    : EMAIL_RE.test(rawContact)
+      ? rawContact
+      : '';
+  const phone =
+    sanitizeText(body.phone, 40) ||
+    (!EMAIL_RE.test(rawContact) ? rawContact.slice(0, 40) : '');
   const companyOrWebsite = sanitizeText(body.companyOrWebsite, 160);
   const selectedService = sanitizeText(body.selectedService, 180) || 'General Consultation';
   const timeline = sanitizeText(body.timeline, 80);
   const projectNotes = sanitizeText(body.projectNotes, 2500);
   const sourcePage = sanitizeText(body.sourcePage, 120) || '/contact';
+  const phoneDigits = phone.replace(/\D/g, '').length;
 
-  if (fullName.length < 2 || !EMAIL_RE.test(email) || projectNotes.length < 5) {
+  if (fullName.length < 2 || (!EMAIL_RE.test(email) && phoneDigits < 7) || projectNotes.length < 5) {
     return res.status(400).json({
       ok: false,
-      error: 'Valid fullName, email, and projectNotes are required.',
+      error: 'Valid fullName, email or phone number, and projectNotes are required.',
     });
   }
 
@@ -67,7 +77,7 @@ export default async function handler(req: any, res: any) {
   const summaryText = [
     `Reference: ${referenceId}`,
     `Name: ${fullName}`,
-    `Email: ${email}`,
+    email ? `Email: ${email}` : '',
     phone ? `Phone / WhatsApp: ${phone}` : '',
     companyOrWebsite ? `Company / Website: ${companyOrWebsite}` : '',
     `Service / Product: ${selectedService}`,
@@ -90,7 +100,7 @@ export default async function handler(req: any, res: any) {
         body: JSON.stringify({
           from: env.CONTACT_FROM_EMAIL || 'Aiplicity Website <onboarding@resend.dev>',
           to: [toEmail],
-          reply_to: email,
+          reply_to: email || toEmail,
           subject: `[${referenceId}] New Inquiry: ${selectedService} — ${fullName}`,
           text: summaryText,
         }),
@@ -136,7 +146,7 @@ export default async function handler(req: any, res: any) {
           access_key: web3Key,
           subject: `[${referenceId}] ${selectedService} — ${fullName}`,
           name: fullName,
-          email,
+          email: email || toEmail,
           phone,
           company: companyOrWebsite,
           service: selectedService,

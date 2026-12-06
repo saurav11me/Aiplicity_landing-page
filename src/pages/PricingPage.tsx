@@ -13,8 +13,8 @@ const FAQS = [
     a: 'Yes. Growth Ecosystem and Enterprise Custom plans are designed to combine full-stack web or app engineering with CRM pipelines, WhatsApp Business automation, SEO, and paid ads under one transparent retainer.',
   },
   {
-    q: 'How fast is Aiplicity onboarding and delivery?',
-    a: 'Automation workflows (WhatsApp, CRM, SEO audits, social calendars) launch within 48–72 hours. Landing pages ship in 7–14 days, and custom SaaS or mobile applications follow 3–6 week agile sprint milestones.',
+    q: 'How does Aiplicity onboarding and delivery work?',
+    a: 'We start with a discovery consultation matched to your schedule, map the exact workflows or deliverables you need, and roll out automation setups, websites, or custom software in transparent agile milestones.',
   },
   {
     q: 'Do we get full source code and data ownership?',
@@ -42,7 +42,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             Frequently asked engagement questions
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Clear terms, 48–72h launch windows, and zero agency lock-in.
+            Clear terms, flexible scheduling, and zero agency lock-in.
           </p>
         </div>
 

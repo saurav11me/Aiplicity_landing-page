@@ -10,7 +10,12 @@ import {
 import {
   buildInquiryBriefText,
   buildMailtoInquiryUrl,
+  splitEmailOrPhone,
 } from './contactSubmit';
+import {
+  generateChatbotReply,
+  OFFICIAL_SUPPORT_EMAIL,
+} from './chatbotEngine';
 
 test('normalizeDomainInput strips protocol, www, and path', () => {
   assert.equal(normalizeDomainInput('https://www.Aiplicity.io/pricing?ref=1'), 'aiplicity.io');
@@ -31,7 +36,7 @@ test('calculateGrowthProjection returns deterministic projections and stack for 
   assert.equal(res.normalizedDomain, 'novahealth.io');
   assert.equal(res.industryLabel, 'Healthcare');
   assert.ok(res.projectedTrafficLiftPct >= 120);
-  assert.equal(res.onboardingWindow, '48–72 hours');
+  assert.equal(res.onboardingWindow, 'Flexible guided onboarding');
   assert.ok(res.recommendedStack.includes('SEO Automation'));
 
   const edtechRes = calculateGrowthProjection('skillforge.edu', 'edtech');
@@ -161,5 +166,22 @@ test('contactSubmit builds formatted inquiry brief and mailto URL to enquire@aip
   assert.ok(mailtoUrl.includes(encodeURIComponent('[AIPL-TEST1] Consultation Inquiry')));
   assert.ok(mailtoUrl.includes(encodeURIComponent('Aarav Mehta')));
   assert.ok(mailtoUrl.includes('&body='));
+
+  assert.deepEqual(splitEmailOrPhone('team@aiplicity.io'), { email: 'team@aiplicity.io' });
+  assert.deepEqual(splitEmailOrPhone('+91 98765 43210'), { phone: '+91 98765 43210' });
+});
+
+test('chatbotEngine answers service, product, and contact questions cleanly with enquire@aiplicity.io', () => {
+  const scrnr = generateChatbotReply('Tell me about Scrnr coding test');
+  assert.match(scrnr.answer, /Scrnr/);
+  assert.ok(scrnr.links?.some((l) => l.path === '/products/scrnr'));
+
+  const contact = generateChatbotReply('How can I contact support?');
+  assert.ok(contact.answer.includes(OFFICIAL_SUPPORT_EMAIL));
+  assert.equal(contact.showLeadFormPrompt, true);
+
+  const fallback = generateChatbotReply('xyz custom enterprise question');
+  assert.ok(fallback.answer.includes(OFFICIAL_SUPPORT_EMAIL));
+  assert.doesNotMatch(fallback.answer, /48h|48–72/i);
 });
 

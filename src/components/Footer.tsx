@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                 Get started for free
               </h3>
               <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                48–72h onboarding. Full website, app, automation &amp; marketing ownership.
+                Flexible kickoff &amp; onboarding. Full website, app, automation &amp; marketing ownership.
               </p>
             </div>
             <button

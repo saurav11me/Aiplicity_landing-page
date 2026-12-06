@@ -539,7 +539,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           <div className="mt-3 pt-2.5 border-t border-[#EEF2FC] space-y-1.5 text-[11px] text-slate-600">
                             {[
                               'Custom domain & brand theme',
-                              '48–72h rapid deployment',
+                              'Flexible guided deployment',
                               'Full admin portal & IP rights',
                             ].map((point) => (
                               <div key={point} className="flex items-center gap-1.5 font-medium">

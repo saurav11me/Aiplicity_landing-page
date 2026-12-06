@@ -380,7 +380,7 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
       return {
         title: 'Project Pricing & Dedicated Engineering Retainers | Aiplicity',
         description:
-          'Transparent monthly retainers and fixed-scope build packages with 100% source code ownership and 48–72h onboarding.',
+          'Transparent monthly retainers and fixed-scope build packages with 100% source code ownership and flexible guided onboarding.',
         canonicalPath: '/pricing',
         structuredData: [BASE_ORG_SCHEMA],
       };

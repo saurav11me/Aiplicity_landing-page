@@ -70,7 +70,7 @@ const PHONE_SLIDES: PhoneSlide[] = [
     titleLines: ['Pune HQ.', 'Global Scale'],
     leadHighlight: 'One in-house engineering and growth team under one roof.',
     bodyMuted:
-      ' Headquartered at Lane No. 2, Karve Nagar, Pune—shipping custom web, mobile & AI builds globally in 48–72 hours.',
+      ' Headquartered at Lane No. 2, Karve Nagar, Pune—shipping custom web, mobile & AI builds globally with flexible launch schedules.',
     ctaLabel: 'Explore Solutions',
     phoneHeaderTag: 'Aiplicity · Global',
     phoneBadgeText: 'India · UAE · UK',

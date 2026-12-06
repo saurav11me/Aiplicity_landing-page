@@ -52,9 +52,9 @@ export const SERVICES_DIRECTORY_FAQS: ServiceSeoFaq[] = [
       'Always 100%. Every React/Next.js codebase, Git repository, Figma design system, domain registrar, CRM database, and ad account stays registered directly under your company credentials with zero vendor lock-in.',
   },
   {
-    question: 'How fast can Aiplicity start a custom web, mobile app, or automation project?',
+    question: 'How does Aiplicity kick off a custom web, mobile app, or automation project?',
     answer:
-      'Discovery and architecture onboarding happen within 48 to 72 hours. WhatsApp & AI automation setups go live in 48–72 hours, conversion landing pages in 7–14 days, and custom SaaS or mobile MVPs in 3–8 weeks.',
+      'Discovery and architecture onboarding happen on a flexible schedule that fits your team. We align goals first, map deliverables clearly, and ship automation, web, and SaaS builds across transparent milestone sprints.',
   },
   {
     question: 'Where is Aiplicity located and which markets do you serve?',
@@ -320,7 +320,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     slug: 'ai-business-automation',
     metaTitle: 'WhatsApp Automation & AI Business Workflow Agency India | Aiplicity',
     metaDescription:
-      'Automate customer replies, lead qualification, CRM updates, and bookings 24/7 with official WhatsApp Business API & custom AI agents. Setup in 48–72 hours.',
+      'Automate customer replies, lead qualification, CRM updates, and bookings 24/7 with official WhatsApp Business API & custom AI agents built for fast deployment.',
     primaryKeyword: 'whatsapp automation and ai agency',
     secondaryKeywords: [
       'whatsapp business api provider india',
@@ -330,11 +330,11 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     ],
     seoH1: 'WhatsApp Business API & AI Workflow Automation That Runs 24/7',
     heroSubcopy:
-      'Eliminate missed inquiries, delayed callbacks, and repetitive manual follow-ups. Aiplicity deploys trained AI assistants, official WhatsApp Cloud API flows, and CRM-synced webhooks live within 48–72 hours.',
+      'Eliminate missed inquiries, delayed callbacks, and repetitive manual follow-ups. Aiplicity deploys trained AI assistants, official WhatsApp Cloud API flows, and CRM-synced webhooks tailored smoothly to your rollout schedule.',
     trustStats: [
       { value: '34+ hrs/wk', label: 'Manual Work Eliminated' },
       { value: '< 12 sec', label: 'Instant Lead First-Reply' },
-      { value: '48–72 Hours', label: 'Live Deployment Window' },
+      { value: 'Flexible', label: 'Guided Launch Window' },
     ],
     sectionTitleAbout: 'Turn Every Inquiry Into a Qualified Conversation Automatically',
     editorialOverview:
@@ -398,7 +398,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
       {
         criterion: 'Implementation Time',
         traditional: 'Months of complex custom scripting',
-        aiplicity: 'Core flows deployed in 48–72 hours',
+        aiplicity: 'Core flows configured smoothly with guided onboarding',
       },
     ],
     techStack: [
@@ -420,9 +420,9 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
           'Yes. We strictly deploy using Meta’s official WhatsApp Business Cloud API and pre-approved utility/marketing message templates rather than risky unofficial browser scrapers.',
       },
       {
-        question: 'How fast can WhatsApp and AI lead automation go live?',
+        question: 'How quickly can WhatsApp and AI lead automation go live?',
         answer:
-          'Standard lead capture, instant auto-replies, brochure delivery, and CRM notifications go live within 48 to 72 hours after business verification.',
+          'Timeline depends on workflow complexity and Meta business verification—standard lead capture, auto-replies, brochure delivery, and CRM notifications roll out on a flexible schedule tailored to your team.',
       },
       {
         question: 'Will the AI hand over complex conversations to our human team?',
@@ -838,7 +838,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     trustStats: [
       { value: '+180%', label: 'Average Organic Reach Lift' },
       { value: '100% Real', label: 'Niche-Targeted Audiences' },
-      { value: '72 Hours', label: 'Growth Engine Activation' },
+      { value: 'Flexible', label: 'Campaign Activation' },
     ],
     sectionTitleAbout: 'Algorithm-Aligned Distribution Without Risking Account Trust',
     editorialOverview:
@@ -931,7 +931,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
       {
         question: 'How soon do accounts start seeing reach and watch-time lifts?',
         answer:
-          'Initial audits and campaign setups activate within 72 hours, with measurable reach, follower velocity, and YouTube impression jumps typically visible across the first 2–4 weeks.',
+          'Initial audits and campaign setups activate smoothly once onboarding is complete, with measurable reach, follower velocity, and YouTube impression jumps typically visible across the first 2–4 weeks.',
       },
       {
         question: 'Can you help monetize or convert a growing creator or business page?',
@@ -964,7 +964,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     trustStats: [
       { value: '90-Day', label: 'Actionable Execution Roadmap' },
       { value: '500+ Audits', label: 'Across 18+ Industries' },
-      { value: '48h Kickoff', label: 'Founder Advisory Sprint' },
+      { value: 'Flexible', label: 'Founder Advisory Sprint' },
     ],
     sectionTitleAbout: 'Clear Unit Economics, Lean Architecture & Practical AI Adoption',
     editorialOverview:
@@ -1062,7 +1062,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
       {
         question: 'How quickly can we schedule a discovery or strategy consultation?',
         answer:
-          'Submit the enquiry form below and our senior team in Pune will schedule your onboarding session within 48 hours.',
+          'Submit the enquiry form below and our senior team in Pune will coordinate your onboarding session at a time that works best for you.',
       },
       {
         question: 'Do you help validate SaaS ideas and monetization pricing?',

@@ -31,6 +31,12 @@ import {
 } from '../data/seoProductData';
 import { buildProductDetailPath } from '../utils/router';
 import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  splitEmailOrPhone,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
+import {
   GlossyAnalyticsPulseIcon,
   GlossyCodeTerminalIcon,
   GlossyGlobeAdsIcon,
@@ -101,8 +107,11 @@ export const SeoProductPage: React.FC<SeoProductPageProps> = ({
   const [emailOrPhone, setEmailOrPhone] = useState('');
   const [cmsTarget, setCmsTarget] = useState('WordPress (App Password)');
   const [selectedPlan, setSelectedPlan] = useState<'Starter' | 'Small Business' | 'Agency'>('Small Business');
+  const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
+  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<ContactSubmissionPayload | null>(null);
 
   const otherProducts = DIGITAL_PRODUCTS.filter((p) => p.id !== 'seo-automation');
 
@@ -127,15 +136,38 @@ export const SeoProductPage: React.FC<SeoProductPageProps> = ({
 
   const displayedCapabilities = showAllCapabilities ? filteredCapabilities : filteredCapabilities.slice(0, 6);
 
-  const handleDemoSubmit = (e: React.FormEvent) => {
+  const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !emailOrPhone.trim() || !websiteDomain.trim()) {
+    if (fullName.trim().length < 2 || !websiteDomain.trim()) {
       setFormError('Please enter your name, website URL or brand, and work email/phone.');
       return;
     }
+    const { email, phone } = splitEmailOrPhone(emailOrPhone);
+    const digits = (phone || '').replace(/\D/g, '').length;
+    if (!email && digits < 7) {
+      setFormError('Please enter a valid work email address or mobile number.');
+      return;
+    }
     setFormError('');
-    setFormSubmitted(true);
-    onOpenLeadModal(`SEO Automation (${selectedPlan} · ${cmsTarget}) - ${websiteDomain.trim()}`);
+    setFormSubmitting(true);
+    const payload: ContactSubmissionPayload = {
+      fullName: fullName.trim(),
+      email,
+      phone,
+      contact: emailOrPhone.trim(),
+      companyOrWebsite: websiteDomain.trim(),
+      selectedService: 'AI SEO Research & Publishing Platform (Digital Product)',
+      projectNotes: `SEO Platform Demo | Plan: ${selectedPlan} (${durationMonths} mo / ${currency}) | CMS Target: ${cmsTarget}`,
+      sourcePage: '/products/seo-automation',
+    };
+    try {
+      const res = await submitContactInquiry(payload);
+      setSubmittedPayload(payload);
+      setSubmittedRef(res.referenceId);
+      setFormSubmitted(true);
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   return (
@@ -912,21 +944,41 @@ export const SeoProductPage: React.FC<SeoProductPageProps> = ({
                 </p>
 
                 {formSubmitted ? (
-                  <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2">
+                  <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
                     <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
+                    {submittedRef && (
+                      <div className="inline-block font-mono text-[11px] font-bold text-[#0066FF] bg-white px-3 py-1 rounded-full border border-[#DCE5FA]">
+                        Reference: {submittedRef}
+                      </div>
+                    )}
                     <div className="text-base font-extrabold text-[#090F2E]">
-                      Workspace Walkthrough Requested
+                      SEO Platform Request Received
                     </div>
                     <p className="text-xs text-slate-600">
-                      We have prefilled the onboarding modal for <strong>{websiteDomain}</strong> ({selectedPlan} · {cmsTarget}).
+                      Thank you, <strong>{fullName}</strong>! Your walkthrough brief for{' '}
+                      <strong>{websiteDomain}</strong> ({selectedPlan} · {cmsTarget}) has been sent
+                      to enquire@aiplicity.io.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setFormSubmitted(false)}
-                      className="mt-2 text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
-                    >
-                      Submit another website
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                      {submittedPayload && (
+                        <a
+                          href={buildMailtoInquiryUrl(submittedPayload, submittedRef || 'AIPL-SEO')}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#DCE5FA] px-3.5 py-2 text-xs font-bold text-[#0066FF]"
+                        >
+                          Email Brief Directly
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormSubmitted(false);
+                          setSubmittedRef('');
+                        }}
+                        className="text-xs font-bold text-[#090F2E] hover:underline cursor-pointer"
+                      >
+                        Submit another website
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleDemoSubmit} className="mt-5 space-y-4">
@@ -1015,9 +1067,10 @@ export const SeoProductPage: React.FC<SeoProductPageProps> = ({
 
                     <button
                       type="submit"
-                      className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                      disabled={formSubmitting}
+                      className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                     >
-                      <span>Create your first draft</span>
+                      <span>{formSubmitting ? 'Submitting Request...' : 'Create your first draft'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 

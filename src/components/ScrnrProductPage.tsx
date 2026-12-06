@@ -20,6 +20,12 @@ import {
 } from '../data/scrnrProductData';
 import { buildProductDetailPath } from '../utils/router';
 import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  splitEmailOrPhone,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
+import {
   ScrnrHeroDashboardVisual,
   ScrnrWorkspaceWalkthrough,
 } from './ScrnrWorkspacePreview';
@@ -121,7 +127,10 @@ export const ScrnrProductPage: React.FC<ScrnrProductPageProps> = ({
     'TPO / HOD Mixed CSV Workspace',
   ]);
   const [formError, setFormError] = useState<string | null>(null);
+  const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<ContactSubmissionPayload | null>(null);
 
   const otherProducts: DigitalProductItem[] = DIGITAL_PRODUCTS.filter((p) => p.id !== 'assessment');
   const filteredModules =
@@ -142,7 +151,7 @@ export const ScrnrProductPage: React.FC<ScrnrProductPageProps> = ({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (name.trim().length < 2) {
       setFormError('Please enter your full name.');
@@ -152,12 +161,32 @@ export const ScrnrProductPage: React.FC<ScrnrProductPageProps> = ({
       setFormError('Please enter your company or college name.');
       return;
     }
-    if (contact.trim().length < 5) {
+    const { email, phone } = splitEmailOrPhone(contact);
+    const digits = (phone || '').replace(/\D/g, '').length;
+    if (!email && digits < 7) {
       setFormError('Please enter a valid work email address or mobile number.');
       return;
     }
     setFormError(null);
-    setFormSubmitted(true);
+    setFormSubmitting(true);
+    const payload: ContactSubmissionPayload = {
+      fullName: name.trim(),
+      email,
+      phone,
+      contact: contact.trim(),
+      companyOrWebsite: orgName.trim(),
+      selectedService: 'Scrnr Assessment Platform (Digital Product)',
+      projectNotes: `Scrnr Demo Request | Organization Type: ${orgType} | Capabilities: ${selectedAreas.join(', ') || 'Full Assessment Suite'}`,
+      sourcePage: '/products/scrnr',
+    };
+    try {
+      const res = await submitContactInquiry(payload);
+      setSubmittedPayload(payload);
+      setSubmittedRef(res.referenceId);
+      setFormSubmitted(true);
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   return (
@@ -543,23 +572,41 @@ export const ScrnrProductPage: React.FC<ScrnrProductPageProps> = ({
               </p>
 
               {formSubmitted ? (
-                <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2">
+                <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
                   <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+                  {submittedRef && (
+                    <div className="inline-block font-mono text-[11px] font-bold text-[#0284C7] bg-white px-3 py-1 rounded-full border border-[#BAE6FD]">
+                      Reference: {submittedRef}
+                    </div>
+                  )}
                   <div className="text-base font-extrabold text-[#090F2E]">
                     Scrnr Walkthrough Requested
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600">
-                    Thank you, <strong>{name}</strong>! Our engineering team will coordinate with{' '}
-                    <strong>{orgName}</strong> ({orgType}) via <strong>{contact}</strong> to share a
-                    guided Scrnr workspace demo.
+                    Thank you, <strong>{name}</strong>! Your Scrnr demo inquiry for{' '}
+                    <strong>{orgName}</strong> ({orgType}) via <strong>{contact}</strong> has been
+                    submitted to enquire@aiplicity.io.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setFormSubmitted(false)}
-                    className="mt-3 text-xs font-bold text-[#0284C7] hover:underline cursor-pointer"
-                  >
-                    Submit another demo request
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    {submittedPayload && (
+                      <a
+                        href={buildMailtoInquiryUrl(submittedPayload, submittedRef || 'AIPL-SCRNR')}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#BAE6FD] px-3.5 py-2 text-xs font-bold text-[#0284C7]"
+                      >
+                        Email Brief Directly
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setSubmittedRef('');
+                      }}
+                      className="text-xs font-bold text-[#090F2E] hover:underline cursor-pointer"
+                    >
+                      Submit another demo request
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
@@ -670,9 +717,10 @@ export const ScrnrProductPage: React.FC<ScrnrProductPageProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20"
+                    disabled={formSubmitting}
+                    className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20 disabled:opacity-60"
                   >
-                    Schedule Live Scrnr Demo →
+                    {formSubmitting ? 'Submitting Demo Request...' : 'Schedule Live Scrnr Demo →'}
                   </button>
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">

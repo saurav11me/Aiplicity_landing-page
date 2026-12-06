@@ -464,7 +464,7 @@ export const ServicesDirectoryEcosystemBand: React.FC = () => {
       Icon: GlossyBotVisorIcon,
       tag: 'Division 03 & CRM Suite',
       title: 'WhatsApp & AI Workflow Sync',
-      desc: 'Automated WhatsApp Cloud API qualification, OpenAI assistants, and zero-drop-off CRM routing live in 48–72h.',
+      desc: 'Automated WhatsApp Cloud API qualification, OpenAI assistants, and zero-drop-off CRM routing rolled out smoothly.',
     },
     {
       y: y3,

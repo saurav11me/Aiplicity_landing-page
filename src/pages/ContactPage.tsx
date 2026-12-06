@@ -48,7 +48,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillService, onNavi
                 <div>
                   <div className="text-sm font-extrabold text-[#090F2E] flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#0066FF]" />
-                    <span>48–72 Hour Launch Blueprint</span>
+                    <span>Tailored Launch Blueprint</span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                     Receive a structured architecture, sprint plan &amp; transparent estimate after your inquiry.

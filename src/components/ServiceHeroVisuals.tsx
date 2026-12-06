@@ -370,7 +370,7 @@ const AiAutomationHeroScene: React.FC = () => (
                 <Bot className="w-3 h-3" />
                 <span>Aiplicity Agent · Replied in 0.9s</span>
               </div>
-              Launch goes live in 48–72 hours! Confirmed your discovery slot for tomorrow at 11:00 AM.
+              WhatsApp &amp; CRM workflow mapped cleanly! We&apos;ll coordinate onboarding on your preferred schedule.
               <div className="mt-2 flex gap-1.5">
                 <span className="px-2 py-0.5 rounded-md bg-white text-[#090F2E] text-[9px] font-bold">
                   ✓ Slot Booked

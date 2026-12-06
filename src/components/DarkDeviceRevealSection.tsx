@@ -147,7 +147,7 @@ export const DarkDeviceRevealSection: React.FC<DarkDeviceRevealSectionProps> = (
                         <div className="relative mt-3.5">
                           <div className="flex items-center justify-between text-[10px] font-semibold text-blue-200 mb-1.5">
                             <span>UI/UX · Code · QA · Launch</span>
-                            <span className="font-mono-nums text-white">48–72h Kickoff</span>
+                            <span className="font-mono-nums text-white">Guided Kickoff</span>
                           </div>
                           <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
                             <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#FF6B2C]" />

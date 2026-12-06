@@ -328,7 +328,7 @@ export const HeroStudioShowcase: React.FC<HeroStudioShowcaseProps> = ({
                     <TrendingUp className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>SEO · Paid Ads · EduVerb</span>
                   </span>
-                  <span className="font-mono-nums font-bold text-[#0066FF]">48h Setup</span>
+                  <span className="font-mono-nums font-bold text-[#0066FF]">Flexible Setup</span>
                 </div>
 
                 {/* Action Strip */}

@@ -20,7 +20,7 @@ interface ConsultationFormCardProps {
 }
 
 const TIMELINE_OPTIONS = [
-  'Immediate (48–72h Onboarding)',
+  'As Soon As Possible (Priority)',
   'Launch Within 2 Weeks',
   '1 Month+ Growth Roadmap',
   'Exploring Architecture & Pricing',
@@ -29,7 +29,7 @@ const TIMELINE_OPTIONS = [
 export const ConsultationFormCard: React.FC<ConsultationFormCardProps> = ({
   defaultService,
   sourcePage,
-  badgeText = 'Direct Consultation · 48h Architecture Blueprint',
+  badgeText = 'Direct Consultation · Engineering & Growth Brief',
   heading = 'Request Your Custom Technology & Growth Plan',
   subheading = 'Share your scope below—we verify your brief immediately and follow up via email or WhatsApp.',
   onExploreServices,

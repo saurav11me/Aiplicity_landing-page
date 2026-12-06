@@ -86,9 +86,9 @@ const DASHBOARD_BARS = [
 ];
 
 const ONBOARDING_STEPS = [
-  { day: 'Day 1', title: 'Audit & Blueprint' },
-  { day: 'Day 2', title: 'Build & CRM Sync' },
-  { day: 'Day 3', title: 'Zero-Downtime Launch' },
+  { day: 'Phase 01', title: 'Audit & Blueprint' },
+  { day: 'Phase 02', title: 'Build & CRM Sync' },
+  { day: 'Phase 03', title: 'Managed Launch' },
 ];
 
 interface NarrativeToken {
@@ -554,7 +554,7 @@ export const EcosystemBentoSection: React.FC<EcosystemBentoSectionProps> = ({
                   </div>
                 </motion.article>
 
-                {/* CARD 03 (Bottom Right): 48–72 Hour Managed Onboarding */}
+                {/* CARD 03 (Bottom Right): Guided Managed Onboarding */}
                 <motion.article
                   style={{
                     opacity: card3Opacity,
@@ -572,7 +572,7 @@ export const EcosystemBentoSection: React.FC<EcosystemBentoSectionProps> = ({
                         SOC 2 &amp; Encrypted Launch
                       </div>
                       <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#090F2E] tracking-tight leading-snug">
-                        48–72 Hour Managed Onboarding
+                        Guided Managed Onboarding
                       </h3>
                     </div>
                   </div>

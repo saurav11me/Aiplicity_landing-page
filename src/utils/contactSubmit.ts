@@ -1,12 +1,22 @@
 export interface ContactSubmissionPayload {
   fullName: string;
-  email: string;
+  email?: string;
   phone?: string;
+  contact?: string;
   companyOrWebsite?: string;
   selectedService: string;
   timeline?: string;
   projectNotes: string;
   sourcePage?: string;
+}
+
+const SIMPLE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function splitEmailOrPhone(rawContact: string): { email?: string; phone?: string } {
+  const trimmed = rawContact.trim();
+  if (!trimmed) return {};
+  if (SIMPLE_EMAIL_RE.test(trimmed)) return { email: trimmed };
+  return { phone: trimmed };
 }
 
 export interface ContactSubmissionResult {
@@ -24,8 +34,11 @@ export function buildInquiryBriefText(
   return [
     `Aiplicity Consultation Brief (${referenceId})`,
     `Name: ${payload.fullName.trim()}`,
-    `Email: ${payload.email.trim()}`,
+    payload.email?.trim() ? `Email: ${payload.email.trim()}` : '',
     payload.phone?.trim() ? `Phone / WhatsApp: ${payload.phone.trim()}` : '',
+    !payload.email?.trim() && !payload.phone?.trim() && payload.contact?.trim()
+      ? `Contact: ${payload.contact.trim()}`
+      : '',
     payload.companyOrWebsite?.trim()
       ? `Company / Website: ${payload.companyOrWebsite.trim()}`
       : '',

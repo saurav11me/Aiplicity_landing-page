@@ -104,7 +104,7 @@ export const KineticGuaranteeBand: React.FC = () => {
               <span aria-hidden="true" className="text-slate-600">
                 ·
               </span>
-              <span>48–72h Onboarding</span>
+              <span>Flexible Onboarding</span>
               <span aria-hidden="true" className="text-slate-600">
                 ·
               </span>

@@ -202,7 +202,7 @@ export function calculateGrowthProjection(
     estimatedHoursSavedWeekly: config.hoursSaved,
     projectedPipeline90Days: `$${pipelineValue.toLocaleString('en-US')}`,
     recommendedStack: config.stack,
-    onboardingWindow: '48–72 hours',
+    onboardingWindow: 'Flexible guided onboarding',
   };
 }
 

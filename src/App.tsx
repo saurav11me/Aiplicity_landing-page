@@ -19,6 +19,7 @@ import { ProcessScrollerSection } from './components/ProcessScrollerSection';
 import { ReviewsAndPricingSection } from './components/ReviewsAndPricingSection';
 import { Footer } from './components/Footer';
 import { GrowthAuditModal, LeadCaptureModal } from './components/Modals';
+import { AiplicityChatbot } from './components/AiplicityChatbot';
 import { ServicesDirectoryPage } from './pages/ServicesDirectoryPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ClientsPage } from './pages/ClientsPage';
@@ -282,7 +283,7 @@ export default function App() {
           pointerEvents: showFloatingCta ? 'auto' : 'none',
         }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30"
+        className="fixed bottom-4 left-3.5 sm:left-1/2 sm:-translate-x-1/2 z-30"
       >
         <button
           type="button"
@@ -309,6 +310,8 @@ export default function App() {
         initialService={leadPrefillService}
         onClose={() => setLeadModalOpen(false)}
       />
+
+      <AiplicityChatbot onNavigate={handleNavigate} />
     </div>
   );
 }

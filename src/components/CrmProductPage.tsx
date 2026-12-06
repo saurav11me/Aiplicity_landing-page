@@ -20,6 +20,12 @@ import {
 } from '../data/crmProductData';
 import { buildProductDetailPath } from '../utils/router';
 import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  splitEmailOrPhone,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
+import {
   CrmHeroDashboardVisual,
   CrmWorkspaceWalkthrough,
 } from './CrmDashboardPreview';
@@ -125,7 +131,10 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
     'Placement CRM',
   ]);
   const [formError, setFormError] = useState<string | null>(null);
+  const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<ContactSubmissionPayload | null>(null);
 
   const otherProducts: DigitalProductItem[] = DIGITAL_PRODUCTS.filter((p) => p.id !== 'crm');
 
@@ -147,7 +156,7 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
     );
   };
 
-  const handleDemoSubmit = (e: React.FormEvent) => {
+  const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (name.trim().length < 2) {
       setFormError('Please enter your full name.');
@@ -157,12 +166,32 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
       setFormError('Please enter your institute or training academy name.');
       return;
     }
-    if (contact.trim().length < 5) {
+    const { email, phone } = splitEmailOrPhone(contact);
+    const digits = (phone || '').replace(/\D/g, '').length;
+    if (!email && digits < 7) {
       setFormError('Please enter a valid work email address or mobile number.');
       return;
     }
     setFormError(null);
-    setFormSubmitted(true);
+    setFormSubmitting(true);
+    const payload: ContactSubmissionPayload = {
+      fullName: name.trim(),
+      email,
+      phone,
+      contact: contact.trim(),
+      companyOrWebsite: instituteName.trim(),
+      selectedService: 'Aiplicity Educational CRM (Digital Product)',
+      projectNotes: `CRM Workspace Walkthrough | Active team/students: ${studentCount} | Focus modules: ${selectedModules.join(', ') || 'Full Suite'}`,
+      sourcePage: '/products/crm',
+    };
+    try {
+      const res = await submitContactInquiry(payload);
+      setSubmittedPayload(payload);
+      setSubmittedRef(res.referenceId);
+      setFormSubmitted(true);
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   return (
@@ -558,23 +587,41 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
               </p>
 
               {formSubmitted ? (
-                <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2">
+                <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
                   <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+                  {submittedRef && (
+                    <div className="inline-block font-mono text-[11px] font-bold text-[#0066FF] bg-white px-3 py-1 rounded-full border border-[#DCE5FA]">
+                      Reference: {submittedRef}
+                    </div>
+                  )}
                   <div className="text-base font-extrabold text-[#090F2E]">
                     Demo Request Received
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600">
-                    Thank you, <strong>{name}</strong>! Our Pune team will contact{' '}
+                    Thank you, <strong>{name}</strong>! Your walkthrough brief for{' '}
                     <strong>{instituteName}</strong> ({studentCount}) via <strong>{contact}</strong>{' '}
-                    with walkthrough timings &amp; commercial pricing details.
+                    has been submitted to enquire@aiplicity.io.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setFormSubmitted(false)}
-                    className="mt-3 text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
-                  >
-                    Submit another institute inquiry
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    {submittedPayload && (
+                      <a
+                        href={buildMailtoInquiryUrl(submittedPayload, submittedRef || 'AIPL-CRM')}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#DCE5FA] px-3.5 py-2 text-xs font-bold text-[#0066FF]"
+                      >
+                        Email Brief Directly
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setSubmittedRef('');
+                      }}
+                      className="text-xs font-bold text-[#090F2E] hover:underline cursor-pointer"
+                    >
+                      Submit another institute inquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleDemoSubmit} noValidate className="mt-6 space-y-4">
@@ -685,9 +732,10 @@ export const CrmProductPage: React.FC<CrmProductPageProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20"
+                    disabled={formSubmitting}
+                    className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl cursor-pointer shadow-lg shadow-[#0066FF]/20 disabled:opacity-60"
                   >
-                    Book Live Institute Demo →
+                    {formSubmitting ? 'Submitting Demo Request...' : 'Book Live Institute Demo →'}
                   </button>
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">

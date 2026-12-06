@@ -109,7 +109,7 @@ const JOURNEY_CHAPTERS: JourneyChapter[] = [
     chapterLabel: 'Unified Studio Scale',
     headline: '500+ websites delivered · 10 divisions · 100% IP ownership',
     summary:
-      'Today, Aiplicity (aiplicity.io) unites custom websites, mobile apps, white-label SaaS platforms, AI automation, and growth under one senior in-house team with rapid 48–72h onboarding.',
+      'Today, Aiplicity (aiplicity.io) unites custom websites, mobile apps, white-label SaaS platforms, AI automation, and growth under one senior in-house team with flexible guided onboarding.',
     deliverables: [
       '500+ websites & enterprise platforms delivered',
       '4.98 / 5 client rating with 100% code ownership',
@@ -634,7 +634,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
                   <div className="flex items-center gap-2 bg-white text-[#090F2E] rounded-2xl px-3 py-2 shadow-sm">
                     <GlossyBoltOrbIcon className="w-7 h-7 shrink-0" />
                     <span className="text-[11px] font-bold">
-                      48–72h Onboarding · 100% IP Owned
+                      Flexible Onboarding · 100% IP Owned
                     </span>
                   </div>
                 </motion.div>
@@ -701,7 +701,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
                   Leadership &amp; Global Reach
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                  Direct collaboration with senior engineers and product builders—backed by transparent 48–72h launch blueprints.
+                  Direct collaboration with senior engineers and product builders—backed by transparent launch blueprints.
                 </p>
               </div>
             </motion.article>

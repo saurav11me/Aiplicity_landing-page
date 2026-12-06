@@ -31,6 +31,12 @@ import {
 } from '../data/eduverbProductData';
 import { buildProductDetailPath } from '../utils/router';
 import {
+  buildMailtoInquiryUrl,
+  ContactSubmissionPayload,
+  splitEmailOrPhone,
+  submitContactInquiry,
+} from '../utils/contactSubmit';
+import {
   GlossyBotVisorIcon,
   GlossyCodeTerminalIcon,
   GlossyCreatorCollabIcon,
@@ -84,8 +90,11 @@ export const EduProductPage: React.FC<EduProductPageProps> = ({
   const [preferredPathway, setPreferredPathway] = useState('Young Innovators (Scratch / Apps)');
   const [whatsappOrEmail, setWhatsappOrEmail] = useState('');
   const [askScholarship, setAskScholarship] = useState(true);
+  const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
+  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedPayload, setSubmittedPayload] = useState<ContactSubmissionPayload | null>(null);
 
   const otherProducts = DIGITAL_PRODUCTS.filter((p) => p.id !== 'eduverb');
 
@@ -101,18 +110,39 @@ export const EduProductPage: React.FC<EduProductPageProps> = ({
     scrollToSection('eduverb-demo-form');
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!parentOrStudentName.trim() || !whatsappOrEmail.trim()) {
+    if (parentOrStudentName.trim().length < 2) {
       setFormError('Please enter student/parent name and WhatsApp number or email.');
       return;
     }
+    const { email, phone } = splitEmailOrPhone(whatsappOrEmail);
+    const digits = (phone || '').replace(/\D/g, '').length;
+    if (!email && digits < 7) {
+      setFormError('Please enter a valid WhatsApp number or email address.');
+      return;
+    }
     setFormError('');
-    setFormSubmitted(true);
-    const scholarshipText = askScholarship ? ' + 10% First-Month Scholarship Enquiry' : '';
-    onOpenLeadModal(
-      `EduVerb 1:1 Free Assessment (${preferredPathway}${scholarshipText}) - ${parentOrStudentName.trim()}`
-    );
+    setFormSubmitting(true);
+    const scholarshipText = askScholarship ? 'Yes (10% First-Month Scholarship Enquiry)' : 'No';
+    const payload: ContactSubmissionPayload = {
+      fullName: parentOrStudentName.trim(),
+      email,
+      phone,
+      contact: whatsappOrEmail.trim(),
+      companyOrWebsite: studentAgeOrGrade.trim() || 'Student Assessment',
+      selectedService: 'EduVerb 1:1 Coding for Kids (Digital Product)',
+      projectNotes: `EduVerb 1:1 Free Assessment | Pathway: ${preferredPathway} | Student Age/Grade: ${studentAgeOrGrade.trim() || 'Not specified'} | Scholarship Enquiry: ${scholarshipText}`,
+      sourcePage: '/products/eduverb',
+    };
+    try {
+      const res = await submitContactInquiry(payload);
+      setSubmittedPayload(payload);
+      setSubmittedRef(res.referenceId);
+      setFormSubmitted(true);
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   return (
@@ -529,21 +559,40 @@ export const EduProductPage: React.FC<EduProductPageProps> = ({
                 </p>
 
                 {formSubmitted ? (
-                  <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2">
+                  <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
                     <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
+                    {submittedRef && (
+                      <div className="inline-block font-mono text-[11px] font-bold text-[#059669] bg-white px-3 py-1 rounded-full border border-[#CFEFE4]">
+                        Reference: {submittedRef}
+                      </div>
+                    )}
                     <div className="text-base font-extrabold text-[#090F2E]">
-                      Free Assessment Request Captured
+                      Free Assessment Request Received
                     </div>
                     <p className="text-xs text-slate-600">
-                      Prefilled consultation for <strong>{parentOrStudentName}</strong> ({preferredPathway}).
+                      Thank you, <strong>{parentOrStudentName}</strong>! Your assessment inquiry for{' '}
+                      <strong>{preferredPathway}</strong> has been sent to enquire@aiplicity.io.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setFormSubmitted(false)}
-                      className="mt-2 text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
-                    >
-                      Submit another enquiry
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                      {submittedPayload && (
+                        <a
+                          href={buildMailtoInquiryUrl(submittedPayload, submittedRef || 'AIPL-EDU')}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#CFEFE4] px-3.5 py-2 text-xs font-bold text-[#047857]"
+                        >
+                          Email Brief Directly
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormSubmitted(false);
+                          setSubmittedRef('');
+                        }}
+                        className="text-xs font-bold text-[#090F2E] hover:underline cursor-pointer"
+                      >
+                        Submit another enquiry
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit} className="mt-5 space-y-4">
@@ -621,10 +670,15 @@ export const EduProductPage: React.FC<EduProductPageProps> = ({
 
                     <button
                       type="submit"
-                      className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                      disabled={formSubmitting}
+                      className="w-full aiplicity-btn-primary text-white text-sm font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>Request Free WhatsApp Assessment Demo</span>
+                      <span>
+                        {formSubmitting
+                          ? 'Submitting Assessment Request...'
+                          : 'Request Free WhatsApp Assessment Demo'}
+                      </span>
                     </button>
 
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">

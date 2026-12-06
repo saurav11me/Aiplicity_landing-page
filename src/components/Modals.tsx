@@ -251,7 +251,7 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
                   id="lead-modal-title"
                   className="mt-4 text-2xl font-extrabold text-[#090F2E] tracking-tight"
                 >
-                  Start your 48h Aiplicity launch
+                  Start your Aiplicity project
                 </h3>
                 <p className="mt-1 text-sm text-slate-500">
                   Tell us about your project and our engineers will prepare your live roadmap.
@@ -365,7 +365,7 @@ export const LeadCaptureModal: React.FC<LeadModalProps> = ({
                     disabled={submitting}
                     className="w-full inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white font-semibold text-sm px-5 py-3.5 rounded-xl transition-all cursor-pointer disabled:opacity-60"
                   >
-                    <span>{submitting ? 'Submitting...' : 'Book my 48h onboarding'}</span>
+                    <span>{submitting ? 'Submitting...' : 'Request consultation'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
