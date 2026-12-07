@@ -43,7 +43,7 @@ const PHONE_SLIDES: PhoneSlide[] = [
       ' Our autonomous systems keep your website, CRM, and acquisition active round the clock—unlike fragmented agencies.',
     ctaLabel: 'Start Your Project',
     phoneHeaderTag: 'Aiplicity · Studio',
-    phoneBadgeText: '500+ Built',
+    phoneBadgeText: '30+ Built',
     screenTint: 'from-[#FFFFFF] via-[#F2F6FF] to-[#FCEEFF]',
     ambientGlow: 'bg-gradient-to-tr from-[#0066FF]/24 via-[#7C3AED]/20 to-[#FF6B2C]/16',
     CenterIcon: GlossyGrowthOrbIcon,
@@ -55,7 +55,7 @@ const PHONE_SLIDES: PhoneSlide[] = [
     titleLines: ['Safe & 100%', 'Owned By You'],
     leadHighlight: 'Every line of code and asset belongs strictly to your brand.',
     bodyMuted:
-      ' Since 2022, Aiplicity has shipped 500+ websites and SaaS platforms across India, Dubai, and London with zero vendor lock-in.',
+      ' Since 2022, Aiplicity has built 30+ custom websites, automation systems, and SaaS platforms from our Karve Nagar, Pune studio with zero vendor lock-in.',
     ctaLabel: 'Book Discovery Call',
     phoneHeaderTag: 'Aiplicity · Vault',
     phoneBadgeText: '100% IP',
@@ -78,7 +78,7 @@ const PHONE_SLIDES: PhoneSlide[] = [
     ambientGlow: 'bg-gradient-to-tr from-[#7C3AED]/22 via-[#38BDF8]/20 to-[#0066FF]/18',
     CenterIcon: GlossyRocketEngineIcon,
     pillFooterLabel: 'Karve Nagar, Pune HQ',
-    pillFooterSub: '4.98 / 5 Verified Client Rating',
+    pillFooterSub: 'Founded 2022 · Pune, India',
   },
 ];
 
@@ -93,7 +93,7 @@ const NARRATIVE_TOKENS: NarrativeToken[] = [
   { kind: 'word', text: 'AI' },
   { kind: 'word', text: 'systems,' },
   { kind: 'icon', id: 'orb' },
-  { kind: 'word', text: '500+' },
+  { kind: 'word', text: '30+' },
   { kind: 'word', text: 'shipped' },
   { kind: 'word', text: 'websites,' },
   { kind: 'word', text: 'custom' },
@@ -495,7 +495,7 @@ export const AboutScrollShowcase: React.FC<AboutScrollShowcaseProps> = ({ onOpen
 
                         <div className="rounded-xl bg-white/60 border border-white/70 px-3 py-1.5 flex items-center justify-between text-[9px] text-slate-500 font-semibold">
                           <span>Aiplicity · Since 2022</span>
-                          <span className="font-mono-nums text-[#0066FF]">4.98 / 5 ★</span>
+                          <span className="font-mono-nums text-[#0066FF]">Since 2022 · Pune</span>
                         </div>
                       </div>
                     </motion.div>
@@ -518,7 +518,7 @@ export const AboutScrollShowcase: React.FC<AboutScrollShowcaseProps> = ({ onOpen
           </p>
           <p className="font-display text-2xl sm:text-3xl font-extrabold leading-snug text-white">
             Aiplicity unites autonomous AI systems{' '}
-            <GlossyGrowthOrbIcon className="inline w-7 h-7 align-middle mx-1" />, 500+ shipped
+            <GlossyGrowthOrbIcon className="inline w-7 h-7 align-middle mx-1" />, 30+ shipped
             websites, custom software{' '}
             <GlossySparkleGemIcon className="inline w-7 h-7 align-middle mx-1" /> and in-house
             strategy <GlossyBotVisorIcon className="inline w-7 h-7 align-middle mx-1" /> trusted

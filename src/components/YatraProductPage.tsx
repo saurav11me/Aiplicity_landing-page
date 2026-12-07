@@ -760,7 +760,7 @@ export const YatraProductPage: React.FC<YatraProductPageProps> = ({
                           type="text"
                           value={contactName}
                           onChange={(e) => setContactName(e.target.value)}
-                          placeholder="e.g. Siddharth Verma"
+                          placeholder="e.g. Vikram Patel"
                           className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#090F2E] focus:outline-none focus:border-[#0066FF]"
                         />
                       </div>

@@ -82,7 +82,7 @@ export function generateChatbotReply(rawQuestion: string): ChatbotReply {
     )
   ) {
     return {
-      answer: `You can reach the Aiplicity engineering & advisory desk directly at ${OFFICIAL_SUPPORT_EMAIL} (or hello@aiplicity.io). Our headquarters is at Lane No. 2, Karve Nagar, Pune, Maharashtra—serving businesses across India, Dubai, and London. You can also submit a quick callback request right here inside chat.`,
+      answer: `You can reach the Aiplicity engineering & advisory desk directly at ${OFFICIAL_SUPPORT_EMAIL} (www.aiplicity.io). Our headquarters is at Lane No. 2, Karve Nagar, Pune, Maharashtra—serving businesses across India, Dubai, and London. You can also submit a quick callback request right here inside chat.`,
       links: [
         { label: 'Open Contact Page', path: '/contact' },
         { label: 'View Solutions Desk', path: '/solutions' },
@@ -188,7 +188,7 @@ export function generateChatbotReply(rawQuestion: string): ChatbotReply {
   if (/(client|portfolio|work|project|example|case study|review|trust|about|company|founder|who is)/.test(q)) {
     return {
       answer:
-        'Founded in 2022 in Karve Nagar, Pune, Aiplicity has shipped 500+ digital builds across 18+ industries—including EduVerb, YatraSathi, Advanto, SaiTechFlow, SmartoQR, ENRC Packers, IQScope, VeriQ Engineering, and more. Every build includes clean IP handover.',
+        'Founded in 2022 in Karve Nagar, Pune by Saurav Sagar, Aiplicity has shipped 30+ custom websites, mobile apps, and AI/SaaS platforms—including EduVerb, YatraSathi, Advanto, SaiTechFlow, SmartoQR, ENRC Packers, IQScope, VeriQ Engineering, and more. Every custom build includes 100% code & IP handover.',
       links: [
         { label: 'Our Clients Gallery', path: '/clients' },
         { label: 'About Aiplicity', path: '/about' },

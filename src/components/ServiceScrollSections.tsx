@@ -471,7 +471,7 @@ export const ServicesDirectoryEcosystemBand: React.FC = () => {
       Icon: GlossyGrowthOrbIcon,
       tag: 'Growth, SEO & Collabs',
       title: 'SEO, Performance Ads & Collabs',
-      desc: 'Technical SEO automation, Meta/Google funnels, Reels velocity, and 5,200+ vetted creators driving measurable pipeline.',
+      desc: 'Technical SEO automation, Meta/Google funnels, Reels velocity, and vetted creator campaigns driving measurable pipeline.',
     },
   ];
 
@@ -524,7 +524,7 @@ export const ServicesDirectoryEcosystemBand: React.FC = () => {
             <span>100% Code Ownership</span>
           </span>
           <span>·</span>
-          <span>500+ Websites Delivered Since 2022</span>
+          <span>Custom Websites &amp; SaaS Since 2022</span>
           <span>·</span>
           <span>Karve Nagar, Pune Headquarters</span>
         </div>

@@ -164,7 +164,7 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
 
           <div className="pt-1 flex items-center gap-2 text-xs text-blue-200">
             <Mail className="w-4 h-4 text-[#7DD3FC] shrink-0" />
-            <span>Direct Desk: enquire@aiplicity.io · hello@aiplicity.io</span>
+            <span>Direct Desk: enquire@aiplicity.io · www.aiplicity.io</span>
           </div>
         </div>
 
@@ -186,7 +186,7 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Rohan Kulkarni"
+                      placeholder="e.g. Aarav Sharma"
                       className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#FAFAFC] px-3.5 py-2.5 text-sm text-[#090F2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
                     />
                     {errors.fullName && (
@@ -384,7 +384,7 @@ export const ServiceEnquiryForm: React.FC<ServiceEnquiryFormProps> = ({
                       }}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 text-[#090F2E] hover:bg-slate-50 text-xs sm:text-sm font-bold px-4 py-2.5"
                     >
-                      <span>Explore 500+ Client Work</span>
+                      <span>Explore Client Work</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   )}

@@ -254,7 +254,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
                 </div>
 
                 <p className="mt-4 text-xs font-medium text-slate-500">
-                  Trusted by 500+ brands · 100% Source IP Ownership · Headquartered in Karve Nagar, Pune
+                  Founded 2022 · 100% Source IP Ownership · Headquartered in Karve Nagar, Pune
                 </p>
               </motion.div>
 
@@ -431,7 +431,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
                 onClick={(e) => navigateAnchor(e, '/clients')}
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0066FF] hover:text-[#5B3DF5]"
               >
-                <span>View all 500+ delivered websites</span>
+                <span>View featured client websites</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -732,7 +732,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
                   onClick={(e) => navigateAnchor(e, '/clients')}
                   className="px-3 py-1.5 rounded-xl text-xs font-bold border bg-white text-[#0066FF] border-[#0066FF]/35 hover:bg-[#EEF5FF]"
                 >
-                  500+ Client Work Gallery
+                  Client Work Gallery
                 </a>
               </div>
             </nav>

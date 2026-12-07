@@ -158,12 +158,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         >
           <span className="inline-flex items-center gap-1 font-bold text-[#090F2E]">
             <Star className="w-3.5 h-3.5 fill-[#0066FF] text-[#0066FF]" />
-            <span className="font-mono-nums">4.98 / 5</span>
+            <span className="font-mono-nums">Since 2022</span>
           </span>
           <span aria-hidden="true" className="text-slate-300">
             ·
           </span>
-          <span>Trusted by 500+ startups &amp; digital brands</span>
+          <span>Custom web, AI &amp; SaaS studio · Pune</span>
         </motion.div>
 
         {/* Giant 2-Line Video-Matched Kinetic Headline with Aiplicity Brand Tiles */}
@@ -237,7 +237,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-500">
-            <span>4.98 / 5 Client Rating</span>
+            <span>30+ Projects Shipped</span>
             <span aria-hidden="true">·</span>
             <span>100% Code &amp; IP Ownership</span>
             <span aria-hidden="true">·</span>
@@ -267,8 +267,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex items-center gap-3 bg-white/95 border border-[#E2E8F8] shadow-[0_14px_34px_-10px_rgba(9,15,46,0.14)] rounded-2xl px-4 py-3 text-left mr-4">
               <GlossyStarMedalIcon className="w-10 h-10 shrink-0 drop-shadow-sm" />
               <div>
-                <div className="text-sm font-extrabold text-[#090F2E] font-mono-nums">4.98 / 5</div>
-                <div className="text-[11px] font-medium text-slate-500">500+ Brands Built</div>
+                <div className="text-sm font-extrabold text-[#090F2E] font-mono-nums">Since 2022</div>
+                <div className="text-[11px] font-medium text-slate-500">30+ Projects Built</div>
               </div>
             </div>
 
@@ -293,7 +293,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-xs font-bold text-[#090F2E]">SEO &amp; Traffic</span>
                   <span className="text-xs font-extrabold font-mono-nums text-[#0066FF]">
-                    +245%
+                    Technical + Local
                   </span>
                 </div>
                 <div className="mt-2 flex items-end gap-1 h-4">
@@ -529,7 +529,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Continuous Horizontal Partner Stack Marquee (matching video 00:04 - 00:06) */}
         <div className="mt-16 pt-8 border-t border-[#E6ECFA]">
           <p className="text-xs font-semibold tracking-wider text-slate-400">
-            Trusted by 500+ businesses, agencies &amp; digital ecosystems
+            Built with proven stacks across 30+ client launches &amp; 5 SaaS platforms
           </p>
 
           <div className="mt-6 relative overflow-hidden">

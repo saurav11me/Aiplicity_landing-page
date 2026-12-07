@@ -81,7 +81,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
       'Stop losing paid clicks and organic buyers to slow WordPress templates. Our Pune engineering studio builds sub-second React, Next.js, and e-commerce websites engineered for Google rankings, Core Web Vitals, and direct CRM conversion.',
     trustStats: [
       { value: '99 / 100', label: 'Google Core Web Vitals' },
-      { value: '500+', label: 'Websites Delivered Since 2022' },
+      { value: '30+ Built', label: 'Websites & Portals Since 2022' },
       { value: '7–21 Days', label: 'Full Production Launch' },
     ],
     sectionTitleAbout: 'Why Custom-Coded Architecture Outperforms Page Builders',
@@ -332,7 +332,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     heroSubcopy:
       'Eliminate missed inquiries, delayed callbacks, and repetitive manual follow-ups. Aiplicity deploys trained AI assistants, official WhatsApp Cloud API flows, and CRM-synced webhooks tailored smoothly to your rollout schedule.',
     trustStats: [
-      { value: '34+ hrs/wk', label: 'Manual Work Eliminated' },
+      { value: '24/7 Flow', label: 'Automated Lead Replies' },
       { value: '< 12 sec', label: 'Instant Lead First-Reply' },
       { value: 'Flexible', label: 'Guided Launch Window' },
     ],
@@ -584,7 +584,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     heroSubcopy:
       'Outrank competitors on Google Search and AI discovery engines. Aiplicity combines deep technical fixes, buyer-intent keyword architecture, local maps optimization, and automated SEO monitoring to grow high-converting organic traffic.',
     trustStats: [
-      { value: '+245%', label: 'Avg. Organic Traffic Lift' },
+      { value: 'Intent SEO', label: 'High-Intent Search Architecture' },
       { value: 'Schema + CWV', label: 'Full Technical Health' },
       { value: '14–90 Days', label: 'Measurable Ranking Momentum' },
     ],
@@ -836,7 +836,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     heroSubcopy:
       'Grow real niche audiences across Instagram, Facebook, and YouTube—not empty bot numbers. Aiplicity engineers retention hooks, discovery SEO, creator amplification, and DM funnels that turn viewership into loyal customers.',
     trustStats: [
-      { value: '+180%', label: 'Average Organic Reach Lift' },
+      { value: 'Reels + Shorts', label: 'Consistent Organic Discovery' },
       { value: '100% Real', label: 'Niche-Targeted Audiences' },
       { value: 'Flexible', label: 'Campaign Activation' },
     ],
@@ -963,7 +963,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
       'Skip theoretical slide decks from advisors who never write code or run ads. Aiplicity partners directly with founders and traditional enterprises to diagnose operational leaks, select the right tech stack, and execute a clear 90-day scale plan.',
     trustStats: [
       { value: '90-Day', label: 'Actionable Execution Roadmap' },
-      { value: '500+ Audits', label: 'Across 18+ Industries' },
+      { value: 'Direct Studio', label: 'Cross-Industry Architecture' },
       { value: 'Flexible', label: 'Founder Advisory Sprint' },
     ],
     sectionTitleAbout: 'Clear Unit Economics, Lean Architecture & Practical AI Adoption',
@@ -1013,7 +1013,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
       {
         criterion: 'Who Advises You',
         traditional: 'Junior slide consultants with zero shipping background',
-        aiplicity: 'Senior product architects & marketers from 500+ builds',
+        aiplicity: 'Senior product architects & marketers shipping production builds',
       },
       {
         criterion: 'Deliverable Style',
@@ -1076,7 +1076,7 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     slug: 'brand-collaboration-influencer',
     metaTitle: 'Influencer Marketing & Brand Collaboration Agency | Aiplicity',
     metaDescription:
-      'Launch high-ROI creator partnerships, sponsored Instagram Reels, YouTube integrations & D2C product seeding backed by 5,200+ vetted creators and Collabsy ops.',
+      'Launch high-ROI creator partnerships, sponsored Instagram Reels, YouTube integrations & D2C product seeding backed by our Collabsy creator workflow.',
     primaryKeyword: 'influencer marketing agency india',
     secondaryKeywords: [
       'brand collaboration agency pune',
@@ -1086,9 +1086,9 @@ export const SERVICE_SEO_PROFILES: Record<string, ServiceSeoProfile> = {
     ],
     seoH1: 'Vetted Influencer Marketing & Co-Branded Campaigns With Clear Attribution',
     heroSubcopy:
-      'Turn creator trust into measurable product sales and brand demand. Backed by our Collabsy ecosystem and 5,200+ vetted creators, Aiplicity handles creator discovery, briefs, contracting, Reels launches, and UTM ROI tracking.',
+      'Turn creator trust into measurable product sales and brand demand. Backed by our Collabsy creator workflow, Aiplicity handles creator discovery, briefs, contracting, Reels launches, and UTM ROI tracking.',
     trustStats: [
-      { value: '5,200+', label: 'Vetted Creator Network' },
+      { value: 'Creator Network', label: 'Vetted Regional & D2C Creators' },
       { value: 'Full Ops', label: 'Briefs · Contracts · Payouts' },
       { value: '5–10 Days', label: 'First Campaign Go-Live' },
     ],

@@ -290,7 +290,7 @@ export default function App() {
           onClick={() => handleOpenLeadModal(resolveRouteLeadService(route))}
           className="inline-flex items-center gap-3 bg-[#090F2E] hover:bg-[#141F56] text-white text-xs sm:text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-2xl border border-[#24326B] cursor-pointer whitespace-nowrap"
         >
-          <span className="text-slate-300 font-normal hidden sm:inline">500+ Businesses</span>
+          <span className="text-slate-300 font-normal hidden sm:inline">Pune · Founded 2022</span>
           <span className="inline-flex items-center gap-1.5 aiplicity-btn-primary text-white px-3 py-1 rounded-xl">
             <span>Get started for free</span>
             <ArrowRight className="w-3.5 h-3.5" />

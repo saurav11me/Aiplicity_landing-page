@@ -86,7 +86,7 @@ const INDUSTRY_MULTIPLIERS: Record<
     leadMult: '2.8x',
     hoursSaved: 26,
     basePipeline: 145000,
-    stack: ['SOC 2 Custom Portal', 'SEO Automation', 'CRM Booking Sync'],
+    stack: ['Custom Client Portal', 'SEO Automation', 'CRM Booking Sync'],
   },
   realestate: {
     label: 'Real Estate',

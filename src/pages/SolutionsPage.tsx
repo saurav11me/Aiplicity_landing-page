@@ -471,12 +471,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                   enquire@aiplicity.io
                 </a>
                 <span className="text-slate-300">·</span>
-                <a
-                  href="mailto:hello@aiplicity.io"
-                  className="hover:text-[#6D28D9]"
-                >
-                  hello@aiplicity.io
-                </a>
+                <span className="text-slate-500">www.aiplicity.io</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />

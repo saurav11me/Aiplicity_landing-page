@@ -281,7 +281,7 @@ export const SmartWaySection: React.FC<SmartWaySectionProps> = ({ onSelectPillar
                 AI &amp; Business Automation
               </h3>
               <p className="mt-2 text-sm sm:text-[15px] text-slate-500 leading-relaxed">
-                Automate WhatsApp, AI chat, and CRM follow-ups to save 34+ hrs/week.
+                Automate WhatsApp, AI chat, and CRM follow-ups with 24/7 instant routing.
               </p>
               <button
                 type="button"
@@ -346,7 +346,7 @@ export const SmartWaySection: React.FC<SmartWaySectionProps> = ({ onSelectPillar
                     <div className="space-y-1.5">
                       {[
                         { name: 'Google & Meta Ads', status: '3.8x' },
-                        { name: 'SEO Automation & Reels', status: '+245%' },
+                        { name: 'SEO Automation & Reels', status: 'Live Ops' },
                         { name: 'CRM · EduVerb · Tests', status: 'Live' },
                       ].map((item) => (
                         <div

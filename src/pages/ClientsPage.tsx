@@ -222,7 +222,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
           <div className="mt-5 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold text-[#0066FF]">
-                500+ Websites Delivered &amp; More · {CLIENT_PORTFOLIO.length} Featured Previews
+                Founded 2022 · Pune · {CLIENT_PORTFOLIO.length} Featured Previews
               </p>
               <h1
                 className="mt-2 text-[clamp(2.1rem,4vw,3.4rem)] font-extrabold text-[#090F2E] tracking-tight leading-[1.08]"
@@ -231,7 +231,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                 Our Clients &amp; Live Website Gallery
               </h1>
               <p className="mt-3 text-base sm:text-lg text-slate-600">
-                Highlighted builds from 500+ websites &amp; digital platforms delivered across India
+                Highlighted builds from 30+ websites &amp; digital platforms delivered across India
                 and globally — click any preview card to inspect it in full detail.
               </p>
             </div>
@@ -240,9 +240,9 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
               <GlossyStarMedalIcon className="w-8 h-8 shrink-0" />
               <div>
                 <div className="text-sm font-extrabold font-mono-nums text-[#090F2E]">
-                  500+ Delivered
+                  30+ Built
                 </div>
-                <div className="text-xs text-slate-500">4.98 / 5 Client Rating</div>
+                <div className="text-xs text-slate-500">100% Code Ownership</div>
               </div>
             </div>
           </div>
@@ -460,10 +460,10 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-nums font-semibold text-slate-600 bg-white border border-slate-200/80 rounded-md px-2.5 py-0.5 truncate max-w-[190px]">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                      <span className="truncate">aiplicity.io/500+</span>
+                      <span className="truncate">aiplicity.io/clients</span>
                     </span>
                     <span className="text-[10px] font-bold text-[#0066FF] shrink-0">
-                      500+ Live
+                      Portfolio Live
                     </span>
                   </div>
 
@@ -482,7 +482,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
 
                     <div className="relative my-auto py-1">
                       <div className="font-mono-nums text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-none">
-                        500+
+                        30+
                       </div>
                       <div className="mt-1 text-xs font-semibold text-blue-100">
                         Websites, SaaS Portals &amp; Growth Builds Delivered
@@ -511,7 +511,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-base font-extrabold text-[#090F2E] leading-tight">
-                        500+ Websites Delivered &amp; More
+                        30+ Websites &amp; Platforms Built
                       </h2>
                       <div className="text-xs font-medium text-slate-500 mt-0.5">
                         18+ Industries · Complete Archive
@@ -523,11 +523,11 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                     Spanning D2C stores, clinics, SaaS portals, logistics &amp; enterprise web apps.
                   </p>
                   <p className="mt-1.5 text-xs text-slate-600 leading-relaxed line-clamp-2">
-                    Only our highlighted builds appear above — request verified live references tailored to your business sector.
+                    Only our featured client builds appear above — request relevant live samples tailored to your industry.
                   </p>
 
                   <div className="mt-3.5 flex flex-wrap gap-1.5">
-                    {['500+ Launches', 'Industry Samples', 'Verified Results'].map((item) => (
+                    {['30+ Launches', 'Industry Samples', 'Full IP Handover'].map((item) => (
                       <span
                         key={item}
                         className="text-[11px] font-semibold text-slate-700 bg-[#F8FAFF] border border-[#E2EAFA] px-2 py-0.5 rounded-md"
@@ -542,7 +542,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
               <div className="px-5 py-3.5 bg-[#FAFAFC] border-t border-slate-100 flex items-center justify-between gap-2">
                 <button
                   type="button"
-                  onClick={() => onOpenLeadModal('Request 500+ Website Portfolio Samples')}
+                  onClick={() => onOpenLeadModal('Request Industry Portfolio Samples')}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:text-[#5B3DF5] cursor-pointer"
                 >
                   <span>Request Niche Samples</span>
@@ -589,7 +589,7 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                         ))}
                       </div>
                       <span className="text-[10px] font-mono-nums font-bold px-2 py-0.5 rounded-full bg-white text-[#090F2E] border border-[#DCE5FA] shadow-xs">
-                        ★ 4.98 / 5 Rating
+                        Founded 2022 · Pune
                       </span>
                     </div>
 
@@ -671,23 +671,23 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
           )}
         </div>
 
-        {/* Bottom 500+ Websites Delivered & More Strip */}
+        {/* Bottom Portfolio Showcase Strip */}
         <div className="mt-10 rounded-3xl bg-gradient-to-r from-[#090F2E] via-[#131F58] to-[#231955] text-white border border-[#243478] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_22px_54px_-22px_rgba(9,15,46,0.5)]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-[#7DD3FC]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>500+ Websites Delivered &amp; Counting</span>
+              <span>30+ Projects Built Since 2022</span>
             </div>
             <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-extrabold tracking-tight">
               Need live website examples in your specific industry?
             </h2>
             <p className="mt-1.5 text-sm text-blue-100/90 leading-relaxed">
-              Showing every single project out of 500+ delivered websites on one page isn&apos;t practical. Share your business niche and we&apos;ll send matched live links.
+              Showing every custom build on one page isn&apos;t practical. Share your business niche and we&apos;ll send matched live examples and technical scopes.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onOpenLeadModal('500+ Website Portfolio Samples Request')}
+            onClick={() => onOpenLeadModal('Portfolio Samples Request')}
             className="inline-flex items-center justify-center gap-2 aiplicity-btn-primary text-white text-sm font-bold px-6 py-3.5 rounded-xl shrink-0 cursor-pointer"
           >
             <span>Get More Portfolio Links</span>
@@ -699,9 +699,9 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
         <div className="mt-16 pt-12 border-t border-slate-200/80">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-[#0066FF]">Client Feedback</p>
+              <p className="text-xs font-semibold text-[#0066FF]">Featured Delivery Scope</p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#090F2E] tracking-tight">
-                What founders say about working with Aiplicity
+                Live project highlights shipped by Aiplicity
               </h2>
             </div>
             <button
@@ -723,10 +723,10 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                 <div>
                   <div className="flex items-center justify-between text-xs pb-3 border-b border-slate-200/70">
                     <span className="font-bold text-[#047857]">{review.outcome}</span>
-                    <span className="font-mono-nums font-bold text-[#090F2E]">★ {review.rating}</span>
+                    <span className="font-mono-nums font-bold text-[#090F2E]">Shipped Live</span>
                   </div>
                   <p className="mt-4 text-sm text-slate-700 leading-relaxed">
-                    &ldquo;{review.quote}&rdquo;
+                    {review.quote}
                   </p>
                 </div>
 
@@ -739,9 +739,9 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#090F2E] truncate">{review.name}</div>
+                    <div className="text-sm font-bold text-[#090F2E] truncate">{review.company}</div>
                     <div className="text-xs text-slate-500 truncate">
-                      {review.role} · {review.company}
+                      {review.name} · {review.role}
                     </div>
                   </div>
                 </div>

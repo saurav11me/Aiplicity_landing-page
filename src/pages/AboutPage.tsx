@@ -96,7 +96,7 @@ const JOURNEY_CHAPTERS: JourneyChapter[] = [
     deliverables: [
       '24/7 WhatsApp & web AI assistants synced to CRM',
       'Programmatic keyword & technical SEO automation',
-      'Crossed 400+ shipped platforms in 3 countries',
+      'Scaled across websites, apps, AI & SaaS',
     ],
     metricValue: '3 Regions',
     metricLabel: 'India · Dubai · London',
@@ -107,15 +107,15 @@ const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
     year: '2026',
     chapterLabel: 'Unified Studio Scale',
-    headline: '500+ projects delivered · 10 core services · 100% IP ownership',
+    headline: '30+ projects built · 10 core services · 100% IP ownership',
     summary:
       'Today, Aiplicity (aiplicity.io) unites custom websites, mobile apps, white-label SaaS platforms, AI automation, and growth under one senior in-house team with flexible guided onboarding.',
     deliverables: [
-      '500+ websites & enterprise platforms delivered',
-      '4.98 / 5 client rating with 100% code ownership',
+      '30+ custom websites & software builds delivered',
+      '100% clean source code & IP ownership',
       'Complete edge-hosted engineering + growth under one roof',
     ],
-    metricValue: '500+',
+    metricValue: '30+',
     metricLabel: 'Websites Delivered',
     IconComponent: GlossyRocketEngineIcon,
     stageClass:
@@ -242,7 +242,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
                 onClick={() => onNavigate('/clients')}
                 className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#090F2E] border border-slate-200 text-sm font-bold px-5 py-3.5 rounded-xl cursor-pointer"
               >
-                <span>Explore 500+ Client Work</span>
+                <span>Explore Client Work</span>
               </button>
             </div>
           </motion.div>
@@ -263,7 +263,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
                 cardBg: 'from-[#EEF5FF] to-white border-[#D6E4FF]',
               },
               {
-                value: '500+',
+                value: '30+',
                 label: 'Websites Delivered',
                 sub: `${CLIENT_PORTFOLIO.length} Featured Previews`,
                 Icon: GlossyRocketEngineIcon,
@@ -277,7 +277,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
                 cardBg: 'from-[#ECFDF5] to-white border-[#C8F3DF]',
               },
               {
-                value: '4.98 / 5',
+                value: '100% IP',
                 label: 'Client Trust Score',
                 sub: 'India · Dubai · London',
                 Icon: GlossyStarMedalIcon,
@@ -657,32 +657,24 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
                   className="max-lg:!transform-none relative h-full flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between bg-white/95 rounded-2xl px-3.5 py-2.5 border border-white shadow-sm">
-                    <div className="flex items-center -space-x-2">
-                      {(['siddharth', 'ananya', 'rohan'] as const).map((id) => (
-                        <div
-                          key={id}
-                          className="w-8 h-8 rounded-xl overflow-hidden border-2 border-white bg-white shadow-xs"
-                        >
-                          <IndianFounderAvatar
-                            avatarId={id}
-                            name="Aiplicity leader"
-                            className="w-full h-full"
-                          />
-                        </div>
-                      ))}
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-[#EEF5FF] text-[10px] font-extrabold text-[#0066FF] border border-[#DCE5FA]">
+                        Founder
+                      </span>
+                      <span className="text-xs font-extrabold text-[#090F2E]">Saurav Sagar</span>
                     </div>
-                    <span className="text-[10px] font-bold text-[#6D28D9]">In-House Team</span>
+                    <span className="text-[10px] font-bold text-[#6D28D9]">Pune HQ</span>
                   </div>
 
                   <div className="rounded-2xl bg-white/95 border border-white p-4 shadow-sm">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-[#0066FF]">
-                      AI &amp; Product Architecture
+                      Founder &amp; Product Architecture
                     </div>
                     <div className="mt-1 text-sm font-extrabold text-[#090F2E]">
-                      Led by Product Builders
+                      Saurav Sagar — Founder
                     </div>
                     <p className="mt-1 text-[11px] text-slate-600 leading-relaxed">
-                      Including Saurav Sagar (AI/ML &amp; EduVerb Founder) alongside senior full-stack, UI/UX, and SEO specialists.
+                      Founder of Aiplicity (Est. 2022) &amp; EduVerb—leading full-stack web, AI automation, and SaaS builds directly with our Pune engineering team.
                     </p>
                   </div>
 
@@ -698,10 +690,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
 
               <div className="pt-5 px-1">
                 <h3 className="font-display text-xl font-extrabold text-[#090F2E]">
-                  Leadership &amp; Global Reach
+                  Founder-Led Studio &amp; Reach
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                  Direct collaboration with senior engineers and product builders—backed by transparent launch blueprints.
+                  Work directly with Founder Saurav Sagar and our Karve Nagar engineering pod—backed by transparent project scopes and 100% IP ownership.
                 </p>
               </div>
             </motion.article>
@@ -713,7 +705,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-[#7DD3FC]">
                   <Mail className="w-3.5 h-3.5" />
-                  <span>enquire@aiplicity.io · hello@aiplicity.io</span>
+                  <span>enquire@aiplicity.io · www.aiplicity.io</span>
                 </div>
                 <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold tracking-tight">
                   Ready to build with a team shipping since 2022?

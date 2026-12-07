@@ -98,9 +98,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefillService, onNavi
                   enquire@aiplicity.io
                 </a>
                 <span aria-hidden="true">·</span>
-                <a href="mailto:hello@aiplicity.io" className="hover:text-[#38BDF8]">
-                  hello@aiplicity.io
-                </a>
+                <span>www.aiplicity.io</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
                 <Globe className="w-4 h-4 text-emerald-300 shrink-0" />

@@ -23,6 +23,11 @@ const BASE_ORG_SCHEMA = {
   name: 'Aiplicity',
   url: SITE_ORIGIN,
   foundingDate: '2022',
+  founder: {
+    '@type': 'Person',
+    name: 'Saurav Sagar',
+    jobTitle: 'Founder',
+  },
   email: 'enquire@aiplicity.io',
   address: {
     '@type': 'PostalAddress',
@@ -348,11 +353,11 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
         : undefined;
       return {
         title: client
-          ? `${client.name} Case Preview — 500+ Delivered Websites | Aiplicity`
-          : 'Our Clients & 500+ Delivered Websites Showcase | Aiplicity',
+          ? `${client.name} Case Preview — Client Showcase | Aiplicity`
+          : 'Our Clients & Featured Delivered Websites | Aiplicity',
         description: client
           ? client.description
-          : 'Inspect live previews from over 500 websites, SaaS platforms, and AI automation stacks shipped by Aiplicity.',
+          : 'Inspect live previews from 30+ custom websites, SaaS platforms, and AI automation stacks shipped by Aiplicity since 2022.',
         canonicalPath: client ? `/clients/${client.slug}` : '/clients',
         structuredData: [BASE_ORG_SCHEMA],
       };

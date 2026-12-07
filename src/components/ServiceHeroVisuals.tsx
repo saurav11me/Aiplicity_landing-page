@@ -152,7 +152,7 @@ const WebDevHeroScene: React.FC = () => (
       <div className="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md border border-[#E2E8F8] shadow-[0_18px_40px_-12px_rgba(9,15,46,0.18)] rounded-2xl px-3.5 py-2.5 absolute -left-2 top-0 animate-float-slow z-20">
         <GlossyCodeTerminalIcon className="w-9 h-9 shrink-0 drop-shadow-sm" />
         <div>
-          <div className="text-xs font-extrabold text-[#090F2E]">500+ Live Sites</div>
+          <div className="text-xs font-extrabold text-[#090F2E]">30+ Live Sites</div>
           <div className="text-[10px] font-semibold text-[#0066FF]">Custom Code Only</div>
         </div>
       </div>
@@ -336,7 +336,7 @@ const AiAutomationHeroScene: React.FC = () => (
       {/* Right Floating Midnight Navy Savings Card */}
       <div className="hidden sm:block w-[156px] rounded-2xl bg-[#090F2E] text-white border border-[#223069] shadow-[0_20px_44px_-12px_rgba(9,15,46,0.45)] p-3 absolute -right-2 xl:-right-6 bottom-10 z-20 animate-float-delayed">
         <div className="text-[9px] font-bold text-[#38BDF8]">CRM &amp; WhatsApp</div>
-        <div className="mt-0.5 text-sm font-extrabold font-mono-nums">34+ hrs/wk</div>
+        <div className="mt-0.5 text-sm font-extrabold font-mono-nums">24/7 Sync</div>
         <div className="text-[9px] text-slate-300 mt-0.5">Automated Ops</div>
       </div>
 
@@ -516,7 +516,7 @@ const SeoHeroScene: React.FC = () => (
         <div className="rounded-xl bg-[#090F2E] text-white p-3.5 flex items-center justify-between gap-4">
           <div>
             <div className="text-[10px] text-blue-200 font-semibold">Organic Search Trajectory</div>
-            <div className="text-lg font-extrabold font-mono-nums">+245% Traffic Lift</div>
+            <div className="text-lg font-extrabold font-mono-nums">High-Intent SEO Growth</div>
           </div>
           <div className="flex items-end gap-1.5 h-10">
             {[24, 38, 44, 62, 78, 92, 100].map((bar, i) => (
@@ -693,7 +693,7 @@ const ConsultationHeroScene: React.FC = () => (
 
       <div className="hidden sm:flex items-center gap-2.5 bg-[#090F2E] text-white border border-[#223069] shadow-[0_20px_44px_-12px_rgba(9,15,46,0.45)] rounded-2xl px-4 py-2.5 absolute -right-1 bottom-0 animate-float-delayed z-20">
         <GlossyShieldBadgeIcon className="w-8 h-8 shrink-0" />
-        <span className="text-xs font-bold">500+ Digital Audits Completed</span>
+        <span className="text-xs font-bold">Technical &amp; Growth Architecture</span>
       </div>
     </div>
   </StudioStage>
@@ -742,7 +742,7 @@ const InfluencerCollabHeroScene: React.FC = () => (
       <div className="hidden sm:flex items-center gap-2.5 bg-white/95 border border-[#E2E8F8] shadow-[0_18px_40px_-12px_rgba(9,15,46,0.18)] rounded-2xl px-3.5 py-2.5 absolute -left-2 top-0 animate-float-slow z-20">
         <GlossyCreatorCollabIcon className="w-9 h-9 shrink-0" />
         <div>
-          <div className="text-xs font-extrabold text-[#090F2E]">5,200+ Creators</div>
+          <div className="text-xs font-extrabold text-[#090F2E]">Creator Network</div>
           <div className="text-[10px] font-semibold text-[#FF6B2C]">Vetted Audience</div>
         </div>
       </div>
@@ -761,7 +761,7 @@ const CustomSaasHeroScene: React.FC = () => (
             <span>Multi-Tenant SaaS Control Plane</span>
           </div>
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
-            99.98% Uptime
+            Monitored Hosting
           </span>
         </div>
 
@@ -781,7 +781,7 @@ const CustomSaasHeroScene: React.FC = () => (
             <div className="grid grid-cols-2 gap-2.5">
               <div className="rounded-xl bg-white/[0.08] p-3">
                 <div className="text-[10px] text-slate-300">Active Tenants</div>
-                <div className="text-lg font-extrabold font-mono-nums mt-0.5">1,240+</div>
+                <div className="text-lg font-extrabold font-mono-nums mt-0.5">Multi-Tenant</div>
               </div>
               <div className="rounded-xl bg-white/[0.08] p-3">
                 <div className="text-[10px] text-slate-300">API Latency</div>
@@ -791,7 +791,7 @@ const CustomSaasHeroScene: React.FC = () => (
             <div className="rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2.5 flex items-center justify-between text-[11px]">
               <span className="flex items-center gap-1.5 font-semibold text-sky-200">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>SOC2 / ISO Ready RBAC</span>
+                <span>Role-Based Access (RBAC)</span>
               </span>
               <span className="font-mono-nums font-bold text-slate-300">100% IP</span>
             </div>

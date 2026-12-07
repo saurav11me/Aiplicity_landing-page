@@ -990,7 +990,7 @@ export const SeoProductPage: React.FC<SeoProductPageProps> = ({
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="e.g. Rohan Kulkarni"
+                        placeholder="e.g. Aarav Sharma"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#090F2E] focus:outline-none focus:border-[#0066FF]"
                       />
                     </div>

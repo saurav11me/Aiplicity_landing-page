@@ -141,7 +141,7 @@ export const ConsultationFormCard: React.FC<ConsultationFormCardProps> = ({
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Rohan Kulkarni"
+                    placeholder="e.g. Aarav Sharma"
                     className="mt-1.5 w-full bg-[#F9FBFF] rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#090F2E] focus:outline-none focus:bg-white focus:border-[#0066FF]"
                   />
                   {errors.fullName && (

@@ -48,7 +48,7 @@ const BENTO_MODES: Record<BentoMode, BentoModeConfig> = {
     label: 'SEO',
     eyebrow: 'Programmatic Search',
     headline: 'Automated Organic Dominance',
-    metric: '+245%',
+    metric: 'Schema + CWV',
     metricLabel: 'Organic Traffic',
     note: 'Automated technical schema, cluster pages, and live rank tracking.',
     IconComponent: GlossyGrowthOrbIcon,
@@ -569,7 +569,7 @@ export const EcosystemBentoSection: React.FC<EcosystemBentoSectionProps> = ({
                     <GlossyVaultLockIcon className="w-11 h-11 shrink-0 drop-shadow-[0_10px_18px_rgba(0,102,255,0.28)]" />
                     <div className="min-w-0">
                       <div className="text-[11px] font-bold text-[#1D4ED8]">
-                        SOC 2 &amp; Encrypted Launch
+                        HTTPS &amp; Encrypted Launch
                       </div>
                       <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#090F2E] tracking-tight leading-snug">
                         Guided Managed Onboarding

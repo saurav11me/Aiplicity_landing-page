@@ -170,7 +170,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                 onClick={(e) => go(e, '/clients')}
                 className="text-xs font-bold text-[#0066FF] hover:text-[#5B3DF5] transition-colors"
               >
-                Our Clients · 500+ Websites Delivered →
+                Our Clients · Featured Builds →
               </a>
             </div>
             <div className="inline-flex items-start gap-2 rounded-xl bg-white border border-[#DCE5F8] px-3.5 py-2.5 text-xs font-medium text-[#090F2E] shadow-xs text-left max-w-full">
