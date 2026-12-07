@@ -183,3 +183,10 @@ test('EduVerb product page aligns 13 programmes, 4 proposed tracks, 5 pathways, 
   assert.equal(EDUVERB_SHOWCASE_PROJECTS.length, 8);
   assert.equal(EDUVERB_FAQS.length, 5);
 });
+
+test('SEO structured data uses https://www.aiplicity.io canonical origin', () => {
+  const homeSeo = resolveRouteSeo({ page: 'home' });
+  const serialized = JSON.stringify(homeSeo.structuredData);
+  assert.ok(serialized.includes('https://www.aiplicity.io'));
+  assert.ok(!serialized.includes('aiplicity-web.vercel.app'));
+});

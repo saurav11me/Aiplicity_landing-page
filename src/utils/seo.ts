@@ -15,7 +15,7 @@ export interface RouteSeoMetadata {
   structuredData: Record<string, unknown>[];
 }
 
-const SITE_ORIGIN = 'https://aiplicity-web.vercel.app';
+const SITE_ORIGIN = 'https://www.aiplicity.io';
 
 const BASE_ORG_SCHEMA = {
   '@context': 'https://schema.org',
@@ -436,7 +436,9 @@ export function applyRouteSeo(route: AppRoute): void {
     document.head.appendChild(canonical);
   }
   const baseOrigin =
-    typeof window !== 'undefined' && window.location.origin ? window.location.origin : SITE_ORIGIN;
+    typeof window !== 'undefined' && window.location.hostname === 'www.aiplicity.io'
+      ? window.location.origin
+      : SITE_ORIGIN;
   canonical.setAttribute('href', `${baseOrigin}${meta.canonicalPath}`);
 
   let ldScript = document.getElementById('aiplicity-ldjson') as HTMLScriptElement | null;
