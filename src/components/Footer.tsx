@@ -152,12 +152,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-3 text-sm pt-1">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-3 space-y-3 text-sm pt-2 lg:pt-1 flex flex-col items-center text-center lg:items-start lg:text-left">
             <div className="font-display font-extrabold text-[#090F2E]">Security &amp; Company</div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed max-w-xs lg:max-w-none">
               Websites, mobile apps, AI automation, SEO, and EduVerb—powered by Aiplicity.
             </p>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col items-center lg:items-start gap-1.5">
               <a
                 href="/about"
                 onClick={(e) => go(e, '/about')}
@@ -173,11 +173,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                 Our Clients · 500+ Websites Delivered →
               </a>
             </div>
-            <div className="flex items-start gap-2 rounded-xl bg-white border border-[#DCE5F8] px-3 py-2.5 text-xs font-medium text-[#090F2E] shadow-xs">
+            <div className="inline-flex items-start gap-2 rounded-xl bg-white border border-[#DCE5F8] px-3.5 py-2.5 text-xs font-medium text-[#090F2E] shadow-xs text-left max-w-full">
               <MapPin className="w-3.5 h-3.5 text-[#0066FF] shrink-0 mt-0.5" />
               <span>Lane No. 2, Karve Nagar, Pune, Maharashtra</span>
             </div>
-            <div className="pt-1 flex flex-wrap items-center gap-2.5">
+            <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
               <label htmlFor="footer-lang" className="sr-only">
                 Select language
               </label>
@@ -194,10 +194,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                   <option value="Español">Español</option>
                   <option value="Deutsch">Deutsch</option>
                 </select>
-              </div>
-              <div className="inline-flex items-center gap-1.5 bg-white border border-[#DCE5F8] rounded-xl px-3 py-2 shadow-sm text-xs font-medium text-slate-600">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                <span>All Systems Operational</span>
               </div>
             </div>
             <div className="text-xs text-slate-500 pt-1">
