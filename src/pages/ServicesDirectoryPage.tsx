@@ -110,9 +110,9 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
       return (
         <section className="py-20 bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <h1 className="text-3xl font-extrabold text-[#090F2E]">Service division not found</h1>
+            <h1 className="text-3xl font-extrabold text-[#090F2E]">Service not found</h1>
             <p className="mt-2 text-slate-600">
-              Browse all 10 Aiplicity service divisions and capabilities below.
+              Browse all of Aiplicity&apos;s engineering, automation, and growth services below.
             </p>
             <a
               href="/services"
@@ -316,7 +316,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
             >
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DCE5FA] px-3 py-1 text-xs font-bold text-[#6D28D9]">
-                  Inside This Division
+                  Service Overview
                 </span>
                 <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#090F2E] tracking-tight">
                   Complete {division.title} Capabilities &amp; Tech Stack
@@ -660,7 +660,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
                 onClick={(e) => navigateAnchor(e, '/services')}
                 className="text-sm font-bold text-[#0066FF] hover:underline shrink-0"
               >
-                View all 10 divisions →
+                View all services →
               </a>
             </div>
 
@@ -696,11 +696,11 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
             </div>
 
             <nav
-              aria-label="All Aiplicity service divisions"
+              aria-label="All Aiplicity services"
               className="mt-8 rounded-3xl bg-[radial-gradient(circle_at_12%_12%,#EEF5FF_0%,#F6F0FF_55%,#FFF4EE_100%)] border border-[#DCE5FA] p-5 sm:p-6"
             >
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#090F2E] mb-3">
-                All 10 Specialized Service Pages · Quick Links
+                Explore All Our Services
               </div>
               <div className="flex flex-wrap gap-2">
                 {SERVICE_DIVISIONS.map((item) => {
@@ -786,7 +786,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
           <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DCE5FA] px-3.5 py-1 text-xs font-bold text-[#6D28D9]">
-                Aiplicity Services Directory · 10 Divisions · 70+ Capabilities
+                Our Services · Web, Apps, AI Automation &amp; Growth
               </span>
               <h1
                 className="mt-3 text-[clamp(2.1rem,4vw,3.3rem)] font-extrabold text-[#090F2E] tracking-tight leading-[1.08]"
@@ -799,8 +799,8 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
                 growth services
               </h1>
               <p className="mt-3 text-base sm:text-lg text-slate-600">
-                Explore all 10 specialized service pages below, compare deliverables across Web, Mobile,
-                WhatsApp Automation, SEO &amp; SaaS, or bundle services into one custom quote.
+                Explore our services below, compare deliverables across Web, Mobile, WhatsApp
+                Automation, SEO &amp; SaaS, or bundle what you need into one custom quote.
               </p>
             </div>
 
@@ -812,7 +812,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
           <div className="mt-8 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div
               role="tablist"
-              aria-label="Filter service divisions"
+              aria-label="Filter our services"
               className="flex flex-wrap lg:flex-nowrap items-center gap-1 p-1.5 bg-white border border-[#DCE5FA] rounded-2xl w-fit max-w-full shadow-xs"
             >
               {GROUP_FILTERS.map((tab) => {
@@ -1053,7 +1053,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
         <ServiceEnquiryForm
           defaultServiceTitle={directoryDefaultService}
           heading="Need help scoping the right combination of services?"
-          subheading="Pick a division or custom bundle and get a transparent technical roadmap, timeline & budget proposal from our senior team."
+          subheading="Select a service or custom bundle to receive a clear technical roadmap and project quote from our team."
           onNavigate={onNavigate}
         />
 

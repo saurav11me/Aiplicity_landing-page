@@ -446,7 +446,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                 Start your solution consultation directly here
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                Pick the track, service division, or proprietary platform you want
+                Pick the growth track, service, or SaaS platform you want
                 to discuss—you&apos;ll get an instant reference ID and follow-up
                 tailored to your schedule.
               </p>

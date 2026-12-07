@@ -207,7 +207,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <p className="mt-5 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Custom websites, mobile apps, AI automation, and digital marketing—built in-house.
+            Custom websites, mobile apps, AI automation, and performance marketing—engineered in-house for scale.
           </p>
 
           {/* Primary + Secondary CTAs in Aiplicity Brand Gradient + Midnight Navy */}
@@ -349,14 +349,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="w-[244px] rounded-2xl bg-[#F4F7FF] border border-[#DCE5FF] shadow-[0_14px_34px_-10px_rgba(9,15,46,0.12)] p-4 text-left ml-12">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[#090F2E]">Aiplicity Products</span>
-                <span className="text-[11px] font-mono-nums font-bold text-[#0066FF]">4 SaaS</span>
+                <span className="text-[11px] font-mono-nums font-bold text-[#0066FF]">5 SaaS</span>
               </div>
               <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-slate-600">
                 <span className="text-[#090F2E] font-semibold">CRM</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#090F2E] font-semibold">EduVerb</span>
+                <span className="text-[#090F2E] font-semibold">Scrnr</span>
                 <span aria-hidden="true">·</span>
-                <span>Assessments</span>
+                <span className="text-[#090F2E] font-semibold">EduVerb</span>
               </div>
             </div>
 

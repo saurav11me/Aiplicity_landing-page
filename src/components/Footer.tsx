@@ -30,14 +30,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
               <div className="flex items-center gap-3">
                 <GlossyRocketEngineIcon className="w-10 h-10 shrink-0 drop-shadow-md" />
                 <div className="text-xs font-semibold text-blue-200">
-                  10 Service Divisions · 4 Flagship Products
+                  Full-Stack Services · 5 SaaS Platforms
                 </div>
               </div>
               <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight">
                 Get started for free
               </h3>
               <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                Flexible kickoff &amp; onboarding. Full website, app, automation &amp; marketing ownership.
+                Flexible onboarding with full website, app, automation, and marketing ownership.
               </p>
             </div>
             <button
@@ -95,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLeadModal }) =
                   onClick={(e) => go(e, '/services')}
                   className="font-semibold text-[#090F2E] hover:text-[#0066FF] transition-colors"
                 >
-                  All 10 Divisions
+                  Our Services
                 </a>
               </li>
             </ul>

@@ -107,7 +107,7 @@ const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
     year: '2026',
     chapterLabel: 'Unified Studio Scale',
-    headline: '500+ websites delivered · 10 divisions · 100% IP ownership',
+    headline: '500+ projects delivered · 10 core services · 100% IP ownership',
     summary:
       'Today, Aiplicity (aiplicity.io) unites custom websites, mobile apps, white-label SaaS platforms, AI automation, and growth under one senior in-house team with flexible guided onboarding.',
     deliverables: [
@@ -271,7 +271,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenLeadModa
               },
               {
                 value: `${SERVICE_DIVISIONS.length} + ${DIGITAL_PRODUCTS.length}`,
-                label: 'Divisions & SaaS Suite',
+                label: 'Services & SaaS Suite',
                 sub: 'CRM · Scrnr · SEO · EduVerb',
                 Icon: GlossySaaSModuleIcon,
                 cardBg: 'from-[#ECFDF5] to-white border-[#C8F3DF]',

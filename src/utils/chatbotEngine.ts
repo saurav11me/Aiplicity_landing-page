@@ -201,7 +201,7 @@ export function generateChatbotReply(rawQuestion: string): ChatbotReply {
   if (/(service|offer|kya karte|capabilities|what do you do|consult|advisory)/.test(q)) {
     return {
       answer:
-        'Aiplicity runs 10 in-house divisions: (1) Website Development, (2) Mobile App Dev, (3) AI & WhatsApp Automation, (4) Digital Marketing, (5) SEO Services, (6) Social Media Management, (7) Social Growth, (8) Business Consultation, (9) Brand & Influencer Collabs, and (10) Custom Software & SaaS.',
+        'Aiplicity offers 10 core in-house services: (1) Website Development, (2) Mobile App Dev, (3) AI & WhatsApp Automation, (4) Digital Marketing, (5) SEO Services, (6) Social Media Management, (7) Social Growth, (8) Business Consultation, (9) Brand & Influencer Collabs, and (10) Custom Software & SaaS.',
       links: [
         { label: 'Browse All 10 Services', path: '/services' },
         { label: 'Explore Industry Solutions', path: '/solutions' },
@@ -224,3 +224,4 @@ export function generateChatbotReply(rawQuestion: string): ChatbotReply {
     suggestions: CHATBOT_QUICK_QUESTIONS.slice(0, 3),
   };
 }
+

@@ -37,9 +37,9 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
   switch (route.page) {
     case 'services': {
       return {
-        title: 'Services Directory — Web Development, AI Automation, SEO & SaaS | Aiplicity',
+        title: 'Our Services — Web Development, AI Automation, SEO & SaaS | Aiplicity',
         description:
-          'Explore all 10 Aiplicity service divisions across custom website development, mobile apps, WhatsApp & AI automation, technical SEO, social growth, and SaaS engineering.',
+          'Explore Aiplicity’s full-stack services across custom website development, mobile apps, WhatsApp & AI automation, technical SEO, social growth, and SaaS engineering.',
         canonicalPath: '/services',
         keywords: [
           'website development agency pune',
@@ -53,9 +53,9 @@ export function resolveRouteSeo(route: AppRoute): RouteSeoMetadata {
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
-            name: 'Aiplicity Full-Stack Service Divisions',
+            name: 'Aiplicity Full-Stack Services',
             description:
-              'Complete engineering, AI automation, digital marketing, and consultation divisions delivered by Aiplicity since 2022.',
+              'Complete engineering, AI automation, digital marketing, and business consultation services delivered by Aiplicity since 2022.',
             url: `${SITE_ORIGIN}/services`,
           },
           {

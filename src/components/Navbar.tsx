@@ -259,8 +259,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const currentFooterLink =
     activeMenu === 'products'
-      ? { label: 'List all 5 products', href: '/products' }
-      : { label: 'List all 10 services', href: '/services' };
+      ? { label: 'Explore All Products', href: '/products' }
+      : { label: 'Explore Our Services', href: '/services' };
 
   const dropdownTriggers: {
     id: MegaMenuKind;
@@ -489,10 +489,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                           <div className="mt-4">
                             <div className="font-display text-lg font-extrabold text-[#090F2E] tracking-tight leading-snug">
-                              Save 20% on builds with Aiplicity Studio+
+                              Save 20% on Annual Growth Retainers
                             </div>
                             <p className="mt-1.5 text-xs text-slate-500 leading-relaxed max-w-[240px] mx-auto">
-                              Dedicated engineering pod, AI automation &amp; 100% code ownership.
+                              Dedicated developers, AI workflows, and 100% source code ownership.
                             </p>
                           </div>
 
@@ -603,14 +603,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleLinkClick(e, '/services')}
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                All 10 Service Divisions
+                Our Services
               </a>
               <a
                 href="/products"
                 onClick={(e) => handleLinkClick(e, '/products')}
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                All 5 Digital Products
+                Our Products
               </a>
               <div className="pl-3 space-y-1">
                 {DIGITAL_PRODUCTS.map((product) => (
@@ -620,7 +620,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={(e) => handleLinkClick(e, buildProductDetailPath(product.slug))}
                     className="block px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-[#0066FF]"
                   >
-                    {product.name} · {product.badgeLabel}
+                    {product.shortName} · {product.badgeLabel}
                   </a>
                 ))}
               </div>
@@ -629,28 +629,28 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleLinkClick(e, '/clients')}
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                Our Clients · 500+ Websites Delivered
+                Our Clients
               </a>
               <a
                 href="/about"
                 onClick={(e) => handleLinkClick(e, '/about')}
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                About Us · Since 2022
+                About Us
               </a>
               <a
                 href="/solutions"
                 onClick={(e) => handleLinkClick(e, '/solutions')}
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                Industry Solutions &amp; Consulting
+                Solutions
               </a>
               <a
                 href="/contact"
                 onClick={(e) => handleLinkClick(e, '/contact')}
                 className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                Book Consultation
+                Contact Us
               </a>
               <button
                 type="button"

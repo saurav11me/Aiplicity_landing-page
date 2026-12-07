@@ -159,7 +159,7 @@ export const DarkDeviceRevealSection: React.FC<DarkDeviceRevealSectionProps> = (
                       <div className="space-y-2">
                         <div className="px-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
                           <span>Active Capabilities</span>
-                          <span className="font-mono-nums text-[#0066FF]">10 Divisions</span>
+                          <span className="font-mono-nums text-[#0066FF]">10 Services</span>
                         </div>
 
                         <motion.div

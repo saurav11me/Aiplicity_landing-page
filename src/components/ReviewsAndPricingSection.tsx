@@ -221,7 +221,7 @@ export const ReviewsAndPricingSection: React.FC<ReviewsAndPricingSectionProps> =
             <GlossyLayersStackIcon className="w-16 h-16 drop-shadow-[0_16px_30px_rgba(91,61,245,0.48)]" />
           </div>
           <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#38BDF8] mb-3">
-            10 Service Divisions · 4 Proprietary Digital Products
+            Our Services · 5 Proprietary Software Products
           </p>
           <h2
             className="font-display text-[clamp(2.1rem,4.6vw,3.85rem)] font-extrabold tracking-tight leading-[1.06]"
@@ -232,7 +232,7 @@ export const ReviewsAndPricingSection: React.FC<ReviewsAndPricingSectionProps> =
           <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
             From custom websites, Android &amp; iOS apps, and WhatsApp AI bots to SEO, Google
             &amp; Meta Ads, Reels, CRM, and EduVerb—our in-house team builds and manages your
-            complete digital ecosystem.
+            complete digital growth stack.
           </p>
           <div className="mt-8">
             <button

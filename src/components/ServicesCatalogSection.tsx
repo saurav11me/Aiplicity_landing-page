@@ -23,7 +23,7 @@ interface ServicesCatalogSectionProps {
 }
 
 const GROUP_TABS: { id: ServiceGroupFilter; label: string }[] = [
-  { id: 'all', label: 'All 10 Divisions' },
+  { id: 'all', label: 'All Services' },
   { id: 'development', label: 'Web, Mobile & SaaS' },
   { id: 'automation', label: 'AI & Automation' },
   { id: 'marketing', label: 'Marketing, SEO & Social' },
@@ -214,7 +214,7 @@ export const ServicesCatalogSection: React.FC<ServicesCatalogSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#5B3DF5]">
-              Complete Services Architecture · 10 Core Divisions
+              Our Services · What We Build
             </p>
             <h2
               className="mt-2 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold tracking-tight text-[#090F2E] leading-[1.08]"
@@ -235,7 +235,7 @@ export const ServicesCatalogSection: React.FC<ServicesCatalogSectionProps> = ({
             onClick={() => onNavigate('/services')}
             className="inline-flex items-center gap-2 bg-[#090F2E] hover:bg-[#16225C] text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-[0_12px_26px_-10px_rgba(9,15,46,0.4)] transition-all self-start lg:self-auto shrink-0 whitespace-nowrap cursor-pointer"
           >
-            <span>Explore all 10 service pages</span>
+            <span>Explore Our Services</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -244,7 +244,7 @@ export const ServicesCatalogSection: React.FC<ServicesCatalogSectionProps> = ({
         <div className="mt-9 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div
             role="tablist"
-            aria-label="Filter Aiplicity service divisions"
+            aria-label="Filter Aiplicity services"
             className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white/95 backdrop-blur-sm border border-[#DCE5F8] rounded-2xl shadow-[0_10px_28px_-14px_rgba(9,15,46,0.12)]"
           >
             {GROUP_TABS.map((tab) => {
